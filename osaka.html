@@ -371,12 +371,16 @@ function shiftEntry(goal,date){
  const stored=goal.plannedDays?.[date],hours=stored==null&&timed?shiftHours(time.start,time.end):metricValue('hours',stored);
  return hours>0?{hours,time:timed?time:null}:null;
 }
+function canEditTarget(ownerId){
+ return !!ownerId&&(isAdmin()||(ownerId!==BRANCH&&ownerId===state.meId&&myMember()?.active===true));
+}
 function renderShifts(){
  const ym=monthInput('shiftMonth'),dates=monthDates(ym);
  const members=state.members.filter(m=>m.active!==false||dates.some(d=>shiftEntry(goalFor(m.id,ym),d)));
  const groups=[...new Set(members.map(m=>m.team||UNASSIGNED))].sort();
  selectOptions('shiftTeam',[['','会社全体'],...groups.map(team=>[team,team===UNASSIGNED?'未所属':team])],'');
- const team=$('shiftTeam').value,admin=isAdmin();
+ const team=$('shiftTeam').value;
+ const editors=members.filter(m=>canEditTarget(m.id));
  const visible=members.filter(m=>!team||(m.team||UNASSIGNED)===team);
  const sources=visible.map(member=>({member,goal:goalFor(member.id,ym)}));
  let days=0,slots=0,hours=0;
@@ -395,17 +399,17 @@ function renderShifts(){
    <div class="shift-people">${people.length?people.map(({member,time,hours})=>{
     const timeLabel=time?`${time.start}〜${time.end<time.start?'翌':''}${time.end}`:`${fmt(hours)}時間（時刻未設定）`;
     const label=`<b>${safe(member.name)}</b><span>${safe(timeLabel)}</span>`;
-    return admin?`<button type="button" class="shift-person" data-shift-person="${safe(member.id)}" data-shift-date="${date}" aria-label="${safe(dateText(date)+' '+member.name+' '+timeLabel+' を編集')}">${label}</button>`:`<span class="shift-person">${label}</span>`;
+    return canEditTarget(member.id)?`<button type="button" class="shift-person" data-shift-person="${safe(member.id)}" data-shift-date="${date}" aria-label="${safe(dateText(date)+' '+member.name+' '+timeLabel+' を編集')}">${label}</button>`:`<span class="shift-person">${label}</span>`;
    }).join(''):'<span class="note">予定なし</span>'}</div>
-   ${admin?`<button type="button" class="btn ghost sm shift-add" data-shift-date="${date}" aria-label="${dateText(date)}のシフトを追加">＋</button>`:''}
+   ${editors.length?`<button type="button" class="btn ghost sm shift-add" data-shift-date="${date}" aria-label="${dateText(date)}のシフトを追加">＋</button>`:''}
   </article>`;
  }).join('');
  $('shiftTotals').innerHTML=[tile('稼働予定日',fmt(days),'日'),tile('延べ稼働人数',fmt(slots),'人'),tile('予定の合計',fmt(hours),'時間')].join('');
- const editable=admin&&members.length>0;
+ const editable=editors.length>0;
  $('shiftEditor').hidden=!editable;
  if(editable){
   const owner=$('shiftOwner').value;
-  selectOptions('shiftOwner',members.map(m=>[m.id,m.name]),members[0].id);
+  selectOptions('shiftOwner',editors.map(m=>[m.id,m.name]),editors[0].id);
   if(owner!==$('shiftOwner').value)fillShiftEditor();
  }
 }
@@ -420,7 +424,7 @@ function fillShiftEditor(){
   '終了が開始より早い場合は、翌日終了として計算します。';
 }
 function openShiftEditor(trigger){
- if(!isAdmin())return;
+ if(!canEditTarget(trigger.dataset.shiftPerson||$('shiftOwner').value))return;
  const editor=$('shiftEditor');
  editor.open=true;
  $('shiftDate').value=trigger.dataset.shiftDate;
@@ -442,8 +446,8 @@ function initShiftListeners(){
   if(trigger)openShiftEditor(trigger);
  });
  async function saveShift(remove){
-  if(!isAdmin())throw Error('管理者のみ変更できます');
   const date=$('shiftDate').value,owner=$('shiftOwner').value,ym=date.slice(0,7);
+  if(!canEditTarget(owner))throw Error('編集できるのは自分のシフトです');
   if(!date||!state.members.some(m=>m.id===owner))throw Error('日付とメンバーを選んでください');
   const start=$('shiftStart').value,end=$('shiftEnd').value;
   if(!remove&&(!isShiftTime(start)||!isShiftTime(end)||start===end))throw Error('開始と終了には異なる時刻を入れてください');
@@ -464,21 +468,21 @@ function renderGoals(){
  const ym=monthInput('goalMonth'),admin=isAdmin();
  const choices=admin?[[BRANCH,'支店全体'],...liveMembers().map(m=>[m.id,m.name])]:[[state.meId,myMember()?.name||'自分']];
  selectOptions('goalOwner',choices,choices[0][0]);
- const owner=$('goalOwner').value,branch=owner===BRANCH,g=goalFor(owner,ym);
+ const owner=$('goalOwner').value,branch=owner===BRANCH,g=goalFor(owner,ym),editable=canEditTarget(owner);
  $('goalHelp').textContent=branch?'空欄の指標は、メンバー目標の合計を表示します。':'個人の月間目標を入力します。';
  const group=sumMetrics(liveMembers().map(m=>goalFor(m.id,ym)));
  $('goalsTable').innerHTML=mDef.map(m=>{
   const key=owner+'::'+ym+'::'+m.key;
   const v=Object.hasOwn(dirty,key)?dirty[key]:g[m.key]??'';
-  return `<label class="field">${m.label}${m.key==='hours'?'（時間）':''}${admin?metricInput(m,{value:v,max:10000,attrs:`data-goal-key="${m.key}"`}):`<div>${v===''?'—':fmt(metricValue(m.key,v))}</div>`}${branch?`<span class="note">メンバー合計 ${fmt(group[m.key])}</span>`:''}</label>`;
+  return `<label class="field">${m.label}${m.key==='hours'?'（時間）':''}${editable?metricInput(m,{value:v,max:10000,attrs:`data-goal-key="${m.key}"`}):`<div>${v===''?'—':fmt(metricValue(m.key,v))}</div>`}${branch?`<span class="note">メンバー合計 ${fmt(group[m.key])}</span>`:''}</label>`;
  }).join('');
- $('saveGoals').hidden=!admin;
+ $('saveGoals').hidden=!editable;
  $('schedulePanel').hidden=branch||!owner;
- $('saveSchedule').hidden=!admin;
+ $('saveSchedule').hidden=!editable;
  $('scheduleGrid').innerHTML=branch?'':monthDates(ym).map(date=>{
   const key=owner+'::'+date;
   const v=Object.hasOwn(planDirty,key)?planDirty[key]:g.plannedDays?.[date]??'';
-  return `<label class="field">${dateText(date)}${admin?metricInput(mDef[0],{value:v,attrs:`data-plan-date="${date}"`}):`<div>${v===''?'—':fmt(metricValue('hours',v))}</div>`}</label>`;
+  return `<label class="field">${dateText(date)}${editable?metricInput(mDef[0],{value:v,attrs:`data-plan-date="${date}"`}):`<div>${v===''?'—':fmt(metricValue('hours',v))}</div>`}</label>`;
  }).join('');
 }
 function renderInvites(){
@@ -531,7 +535,7 @@ function fillLog(date,openTab=true){
  if(openTab){tab('input');window.scrollTo({top:0,behavior:'smooth'})}
 }
 async function putTarget(ownerId,month,fields){
- if(!isAdmin()||!ownerId)throw Error('管理者のみ保存できます');
+ if(!canEditTarget(ownerId))throw Error('編集できるのは自分の目標とシフトです');
  const patch={ownerId,month,...fields};
  if(CLOUD){
   await firebase.setDoc(firebase.doc(db,'targets',ownerId+'__'+month),patch,{merge:true});
