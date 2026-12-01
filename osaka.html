@@ -36,6 +36,12 @@ main{max-width:1080px}
 .schedule-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(74px,1fr));gap:8px;margin:12px 0}
 details.panel>summary{font-weight:750;cursor:pointer}
 @media(max-width:400px){#logMetrics,.goal-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.chart li{grid-template-columns:69px minmax(0,1fr) 35px}}
+input[type=time]{width:100%;min-width:0;min-height:42px;padding:8px;border:1px solid var(--line);border-radius:8px;color:var(--ink);background:#fff}
+.shift-days{display:grid;gap:6px}.shift-day{display:grid;grid-template-columns:105px minmax(0,1fr) auto;gap:9px;align-items:start;border:1px solid var(--line);border-radius:9px;padding:8px}
+.shift-day.current{background:#eef4ff}.shift-date{display:grid;gap:2px}.shift-people{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.shift-person{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 7px;background:var(--accent-soft);color:#163d83;border:0;border-radius:7px;padding:4px 7px;font-size:12px;text-align:left}
+button.shift-person{min-height:33px}
+@media(max-width:420px){.shift-day{grid-template-columns:67px minmax(0,1fr) auto}.shift-date,.shift-add{font-size:12px}.shift-add{padding:5px 8px}}
 </style>
 </head>
 <body>
@@ -53,6 +59,7 @@ window.YV_FIREBASE_CONFIG = {"apiKey":"AIzaSyCmqf25mbg2VhaToOqga7S1IizQb4MjuRg",
   <button data-tab="my" aria-selected="true">マイ成績</button>
   <button data-tab="input" aria-selected="false">日報入力</button>
   <button data-tab="team" aria-selected="false">支店全体</button>
+  <button data-tab="shift" aria-selected="false">シフト</button>
   <button data-tab="target" aria-selected="false">目標設定</button>
   <button data-tab="member" aria-selected="false">メンバー</button>
   <button data-tab="backup" aria-selected="false">データ出力</button>
@@ -89,6 +96,33 @@ window.YV_FIREBASE_CONFIG = {"apiKey":"AIzaSyCmqf25mbg2VhaToOqga7S1IizQb4MjuRg",
     <div class="panel"><h3>契約の推移</h3><div class="row"><label class="field">表示 <select id="trendMode"><option value="week">週別</option><option value="day">日別</option></select></label></div><ol id="trendChart" class="chart" aria-label="契約数の推移"></ol><div class="scroll"><table class="tbl" id="weekTable"></table></div></div>
     <div class="panel"><h3>メンバー別ランキング</h3><div class="row"><label class="field">並べ替え <select id="teamSort"></select></label></div><div class="scroll"><table class="tbl" id="teamTable"></table></div></div>
     <details class="panel"><summary>チーム別集計</summary><div class="scroll"><table class="tbl" id="groupTable"></table></div></details>
+  </section>
+  <section data-sec="shift" hidden>
+    <div class="panel">
+      <h2>月間シフト</h2>
+      <div class="row range-controls">
+        <label class="field">対象月 <input type="month" id="shiftMonth"></label>
+        <label class="field">チーム <select id="shiftTeam"></select></label>
+      </div>
+      <div class="tiles" id="shiftTotals" style="margin-top:12px"></div>
+    </div>
+    <details class="panel" id="shiftEditor" hidden>
+      <summary>シフトを登録・変更</summary>
+      <form id="shiftForm" style="margin-top:12px">
+        <div class="fields">
+          <label class="field">日付 <input type="date" id="shiftDate" required></label>
+          <label class="field">メンバー <select id="shiftOwner" required></select></label>
+          <label class="field">開始 <input type="time" id="shiftStart" required></label>
+          <label class="field">終了 <input type="time" id="shiftEnd" required></label>
+        </div>
+        <p class="note" id="shiftEditorNote" style="margin:8px 0">終了が開始より早い場合は、翌日終了として計算します。</p>
+        <div class="row"><button class="btn" id="saveShift">保存</button><button class="btn warn" type="button" id="removeShift" hidden>この日の予定を取り消す</button></div>
+      </form>
+    </details>
+    <div class="panel">
+      <h3>日付別のシフト</h3>
+      <div class="shift-days" id="shiftDays"></div>
+    </div>
   </section>
   <section data-sec="target" hidden>
     <div class="panel"><h2>目標・稼働予定</h2>
@@ -326,6 +360,106 @@ function renderTrend(ym,logs){
  $('weekTable').innerHTML='<thead><tr><th>期間</th>'+metricHeaders()+'<th>報告人数</th><th>時間／人</th></tr></thead><tbody>'+
  rows.map(({label,r,people})=>`<tr><td>${label}</td>${metricCells(r)}<td>${people}</td><td>${people?fmt(r.hours/people):'—'}</td></tr>`).join('')+'</tbody>';
 }
+const isShiftTime=value=>typeof value==='string'&&/^([01][0-9]|2[0-3]):[0-5][0-9]$/.test(value);
+function shiftHours(start,end){
+ const minutes=time=>Number(time.slice(0,2))*60+Number(time.slice(3));
+ return metricValue('hours',((minutes(end)-minutes(start)+1440)%1440)/60);
+}
+function shiftEntry(goal,date){
+ const time=goal.shiftTimes?.[date];
+ const timed=isShiftTime(time?.start)&&isShiftTime(time?.end)&&time.start!==time.end;
+ const stored=goal.plannedDays?.[date],hours=stored==null&&timed?shiftHours(time.start,time.end):metricValue('hours',stored);
+ return hours>0?{hours,time:timed?time:null}:null;
+}
+function renderShifts(){
+ const ym=monthInput('shiftMonth'),dates=monthDates(ym);
+ const members=state.members.filter(m=>m.active!==false||dates.some(d=>shiftEntry(goalFor(m.id,ym),d)));
+ const groups=[...new Set(members.map(m=>m.team||UNASSIGNED))].sort();
+ selectOptions('shiftTeam',[['','会社全体'],...groups.map(team=>[team,team===UNASSIGNED?'未所属':team])],'');
+ const team=$('shiftTeam').value,admin=isAdmin();
+ const visible=members.filter(m=>!team||(m.team||UNASSIGNED)===team);
+ const sources=visible.map(member=>({member,goal:goalFor(member.id,ym)}));
+ let days=0,slots=0,hours=0;
+ const dow=['日','月','火','水','木','金','土'];
+ $('shiftDays').innerHTML=dates.map(date=>{
+  const people=sources.flatMap(({member,goal})=>{
+   const entry=shiftEntry(goal,date);
+   return entry?[{...entry,member}]:[];
+  }).sort((a,b)=>(a.time?.start||'99').localeCompare(b.time?.start||'99')||a.member.name.localeCompare(b.member.name,'ja'));
+  const total=people.reduce((sum,x)=>sum+x.hours,0);
+  if(people.length)days++;
+  slots+=people.length;
+  hours+=total;
+  return `<article class="shift-day${date===today?' current':''}">
+   <div class="shift-date"><b>${dateText(date)}（${dow[new Date(date+'T12:00:00').getDay()]}）</b><span class="note">${people.length}人${people.length?' · '+fmt(total)+'時間':''}</span></div>
+   <div class="shift-people">${people.length?people.map(({member,time,hours})=>{
+    const timeLabel=time?`${time.start}〜${time.end<time.start?'翌':''}${time.end}`:`${fmt(hours)}時間（時刻未設定）`;
+    const label=`<b>${safe(member.name)}</b><span>${safe(timeLabel)}</span>`;
+    return admin?`<button type="button" class="shift-person" data-shift-person="${safe(member.id)}" data-shift-date="${date}" aria-label="${safe(dateText(date)+' '+member.name+' '+timeLabel+' を編集')}">${label}</button>`:`<span class="shift-person">${label}</span>`;
+   }).join(''):'<span class="note">予定なし</span>'}</div>
+   ${admin?`<button type="button" class="btn ghost sm shift-add" data-shift-date="${date}" aria-label="${dateText(date)}のシフトを追加">＋</button>`:''}
+  </article>`;
+ }).join('');
+ $('shiftTotals').innerHTML=[tile('稼働予定日',fmt(days),'日'),tile('延べ稼働人数',fmt(slots),'人'),tile('予定の合計',fmt(hours),'時間')].join('');
+ const editable=admin&&members.length>0;
+ $('shiftEditor').hidden=!editable;
+ if(editable){
+  const owner=$('shiftOwner').value;
+  selectOptions('shiftOwner',members.map(m=>[m.id,m.name]),members[0].id);
+  if(owner!==$('shiftOwner').value)fillShiftEditor();
+ }
+}
+function fillShiftEditor(){
+ const date=$('shiftDate').value,owner=$('shiftOwner').value;
+ const entry=shiftEntry(goalFor(owner,date.slice(0,7)),date);
+ $('shiftStart').value=entry?.time?.start||'';
+ $('shiftEnd').value=entry?.time?.end||'';
+ $('removeShift').hidden=!entry;
+ $('shiftEditorNote').textContent=entry&&!entry.time?
+  `現在の予定は ${fmt(entry.hours)} 時間です。開始・終了を入力すると時間帯も共有できます。`:
+  '終了が開始より早い場合は、翌日終了として計算します。';
+}
+function openShiftEditor(trigger){
+ if(!isAdmin())return;
+ const editor=$('shiftEditor');
+ editor.open=true;
+ $('shiftDate').value=trigger.dataset.shiftDate;
+ if(trigger.dataset.shiftPerson)$('shiftOwner').value=trigger.dataset.shiftPerson;
+ fillShiftEditor();
+ editor.scrollIntoView({block:'start'});
+}
+function initShiftListeners(){
+ $('shiftMonth').addEventListener('change',()=>{
+  const ym=monthInput('shiftMonth');
+  $('shiftDate').value=ym===monthNow?today:ym+'-01';
+  renderShifts();
+  fillShiftEditor();
+ });
+ $('shiftTeam').addEventListener('change',renderShifts);
+ ['shiftOwner','shiftDate'].forEach(id=>$(id).addEventListener('change',fillShiftEditor));
+ $('shiftDays').addEventListener('click',event=>{
+  const trigger=event.target.closest('button[data-shift-date]');
+  if(trigger)openShiftEditor(trigger);
+ });
+ async function saveShift(remove){
+  if(!isAdmin())throw Error('管理者のみ変更できます');
+  const date=$('shiftDate').value,owner=$('shiftOwner').value,ym=date.slice(0,7);
+  if(!date||!state.members.some(m=>m.id===owner))throw Error('日付とメンバーを選んでください');
+  const start=$('shiftStart').value,end=$('shiftEnd').value;
+  if(!remove&&(!isShiftTime(start)||!isShiftTime(end)||start===end))throw Error('開始と終了には異なる時刻を入れてください');
+  const time=remove?null:{start,end},hours=remove?0:shiftHours(start,end);
+  await putTarget(owner,ym,{shiftTimes:{[date]:time},plannedDays:{[date]:hours}});
+  $('shiftMonth').value=ym;
+  $('removeShift').hidden=remove;
+  if(remove)fillShiftEditor();
+  message(remove?'シフトを取り消しました':'シフトを保存しました');
+ }
+ $('shiftForm').addEventListener('submit',event=>{event.preventDefault();waitBusy(()=>saveShift(false))});
+ $('removeShift').addEventListener('click',()=>{
+  if(confirm('この日の稼働予定を取り消しますか？'))waitBusy(()=>saveShift(true));
+ });
+}
+
 function renderGoals(){
  const ym=monthInput('goalMonth'),admin=isAdmin();
  const choices=admin?[[BRANCH,'支店全体'],...liveMembers().map(m=>[m.id,m.name])]:[[state.meId,myMember()?.name||'自分']];
@@ -361,7 +495,7 @@ function renderMembers(){const admin=isAdmin();$('manualMemberPanel').hidden=!ad
  $('memberList').innerHTML=state.members.map(m=>`<div class="member"><input type="text" aria-label="名前" data-name-id="${safe(m.id)}" value="${safe(m.name)}" ${admin?'':'disabled'}><span class="minor">${m.role==='admin'?'管理者':admin&&m.email?safe(m.email):'メンバー'} ${m.active===false?'・無効':''}</span><span class="actions">${admin?`<button class="btn ghost sm" data-rename="${safe(m.id)}">保存</button>${CLOUD&&m.email?`<button class="btn ghost sm" data-reset-member="${safe(m.id)}">再設定メール</button>`:''}<button class="btn ${m.active===false?'ghost':'warn'} sm" data-toggle-member="${safe(m.id)}" ${m.id===state.meId?'disabled title="自分自身は無効化できません"':''}>${m.active===false?'復帰':'外す'}</button>`:''}</span>${admin?`<div class="profile-fields"><label class="field">チーム<input data-team maxlength="35" value="${safe(m.team||'')}" placeholder="例：大阪A"></label><label class="field">役職<input data-job maxlength="25" value="${safe(m.job||'')}" placeholder="例：リーダー"></label></div>`:`<span class="minor">${safe([m.team,m.job].filter(Boolean).join(' ／ '))}</span>`}</div>`).join('');
 }
 function renderUser(){const member=myMember();$('who').hidden=CLOUD;$('cloudWho').hidden=!CLOUD;$('cloudWho').textContent=member?.name||'未登録';if(!CLOUD){const list=liveMembers();$('who').innerHTML=list.map(m=>`<option value="${safe(m.id)}">${safe(m.name)}</option>`).join('');$('who').value=state.meId;}$('localWarn').hidden=CLOUD;document.querySelectorAll('.localOnly').forEach(x=>x.hidden=CLOUD);$('logout').hidden=!CLOUD;}
-function renderAll(){if(!CLOUD&&!myMember()&&liveMembers().length){state.meId=liveMembers()[0].id;memo();}renderUser();renderMy();renderInput();renderTeam();renderGoals();renderMembers();}
+function renderAll(){if(!CLOUD&&!myMember()&&liveMembers().length){state.meId=liveMembers()[0].id;memo();}renderUser();renderMy();renderInput();renderTeam();renderShifts();renderGoals();renderMembers();}
 function tab(which){activeTab=which;document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===which)));document.querySelectorAll('[data-sec]').forEach(s=>s.hidden=s.dataset.sec!==which);if(!CLOUD){try{localStorage.setItem('yv-log-tab',which)}catch(err){}}}
 function setMode(t,cl=''){const e=$('mode');e.textContent=t;e.className='pill'+(cl?' '+cl:'');}
 async function waitBusy(fn){if(busy)return;busy=true;try{await fn();renderAll()}catch(e){console.error(e);message(e?.message||'操作に失敗しました',true)}finally{busy=false}}
@@ -403,7 +537,9 @@ async function putTarget(ownerId,month,fields){
   await firebase.setDoc(firebase.doc(db,'targets',ownerId+'__'+month),patch,{merge:true});
  }else{
   const existing=goalFor(ownerId,month);
-  patch.plannedDays={...existing.plannedDays,...fields.plannedDays};
+  for(const key of ['plannedDays','shiftTimes']){
+   if(fields[key])patch[key]={...existing[key],...fields[key]};
+  }
   state.targets=state.targets.filter(t=>t.ownerId!==ownerId||t.month!==month);
   state.targets.push({...existing,...patch});
   memo();
@@ -417,6 +553,7 @@ function exportFile(kind){const n=id=>state.members.find(x=>x.id===id)?.name||id
  if(kind==='targets'){rows=state.targets.map(x=>({...x,name:n(x.ownerId)})).sort((a,b)=>a.month.localeCompare(b.month));fields=[['対象月','month'],['担当者','name'],...mDef.map(m=>[m.label,m.key])]}
  dl(`YouthVision_${kind}_${today}.csv`,csv(rows,fields),'text/csv;charset=utf-8');message('CSVを保存しました');}
 function listeners(){
+ initShiftListeners();
  document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>tab(b.dataset.tab)));
  $('who').addEventListener('change',()=>{state.meId=$('who').value;memo();fillLog($('logDate').value,false);renderAll()});
  ['myMonth','historyMonth'].forEach(id=>$(id).addEventListener('change',renderAll));
@@ -544,7 +681,7 @@ function listeners(){
  $('retryActivation').addEventListener('click',async()=>{const user=auth?.currentUser;if(!user)return $('loginError').textContent='メールとパスワードでログインしてください。';await retryUserAuth(user)});
 
 }
-function initMonths(){for(const id of ['myMonth','historyMonth','teamMonth','goalMonth'])$(id).value=monthNow;$('logDate').value=today}
+function initMonths(){for(const id of ['myMonth','historyMonth','teamMonth','goalMonth','shiftMonth'])$(id).value=monthNow;$('logDate').value=today;$('shiftDate').value=today}
 async function initFirebase(){
  setMode('接続中…');$('loginGate').hidden=false;
  try{
