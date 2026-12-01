@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1b5e54">
+<title>YouthVision 2026｜大阪支店 営業ログ</title>
+<meta name="description" content="YouthVision 2026 通信営業メンバー向けの営業日報・成績・目標管理アプリ">
+<style>
+:root{--bg:#f3f5f8;--surface:#fff;--ink:#172033;--muted:#5b6577;--line:#dce1ea;--accent:#1b5e54;--accent-soft:#e2f0ec;--good:#257447;--goodsoft:#e2f2e8;--warning:#a8670f;--warningsoft:#fbf0dc;--bad:#bb422c;--badsoft:#fbe7e3;--radius:11px;color-scheme:light}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--ink);font-size:14px;line-height:1.6;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;-webkit-text-size-adjust:100%;padding-bottom:env(safe-area-inset-bottom)}button,input,select,textarea{font:inherit}button{cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}header{position:sticky;top:0;background:var(--accent);color:white;z-index:20;padding:9px 14px}.head{max-width:1180px;margin:auto;display:flex;align-items:center;flex-wrap:wrap;gap:9px}.brand{display:flex;align-items:baseline;gap:8px;margin-right:auto}.brand strong{font-size:17px;letter-spacing:.01em}.brand small{font-size:11px;opacity:.75}.head select{background:#ffffff21;border:1px solid #ffffff7c;color:white;width:auto;max-width:145px;font-weight:700}.head select option{color:var(--ink)}.head .who{display:flex;gap:6px;align-items:center}.head .who small{opacity:.85}.pill{display:inline-block;background:#ffffff2e;padding:3px 10px;border-radius:30px;font-size:11px;white-space:nowrap}.pill.ok{color:#14532d;background:#dcfce7}.pill.bad{color:#991b1b;background:#fee2e2}nav{position:sticky;top:46px;z-index:19;overflow-x:auto;background:white;border-bottom:1px solid var(--line);scrollbar-width:none}nav::-webkit-scrollbar{display:none}.tabs{max-width:1180px;margin:auto;display:flex;gap:1px;padding:0 8px}.tabs button{border:0;background:transparent;border-bottom:3px solid transparent;padding:11px 14px;font-size:13px;font-weight:750;color:var(--muted);white-space:nowrap}.tabs button[aria-selected=true]{color:var(--accent);border-color:var(--accent)}main{max-width:1180px;margin:0 auto;padding:16px 14px 70px}section[hidden],[hidden]{display:none!important}.panel{background:white;border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin:0 0 14px}.panel h2,.panel h3{font-size:15px;margin:0 0 11px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}.panel h2{font-size:17px}.grow{flex:1}.subtle,.note{color:var(--muted);font-size:12px;font-weight:400;margin:0}.note{line-height:1.8}.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;align-items:end}.field{display:block;font-size:12px;font-weight:700;color:var(--muted)}.field input,.field select,.field textarea{margin-top:4px}.input, input[type=text],input[type=email],input[type=password],input[type=number],input[type=date],input[type=month],select,textarea{width:100%;max-width:100%;padding:9px 10px;border:1px solid var(--line);background:white;color:var(--ink);border-radius:8px;min-width:0}input:focus,select:focus,textarea:focus{outline:0;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}input[type=month]{max-width:165px}textarea{resize:vertical;min-height:40px}.btn{border:1px solid var(--accent);border-radius:8px;background:var(--accent);color:white;font-weight:750;font-size:13px;padding:9px 14px;white-space:nowrap}.btn.ghost{color:var(--accent);background:#fff}.btn.warn{background:white;border-color:#e1aca2;color:var(--bad)}.btn.sm{padding:5px 9px;font-size:12px}.btn:hover{opacity:.87}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.row.end{justify-content:flex-end}.row.vtop{align-items:flex-start}.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(137px,1fr));gap:10px}.tile{background:#f8fafd;border:1px solid var(--line);border-radius:9px;padding:11px 12px;min-width:0}.tile .lbl{display:block;color:var(--muted);font-size:12px}.tile b{font-size:23px;display:block;line-height:1.3;font-variant-numeric:tabular-nums}.tile .note{font-size:11px}.progress{height:7px;background:#e7ecf3;border-radius:30px;overflow:hidden;margin:7px 0 3px}.progress i{display:block;height:100%;background:var(--accent);border-radius:30px}.progress.good i{background:var(--good)}.progress.warn i{background:var(--warning)}.progress.bad i{background:var(--bad)}.goodText{color:var(--good)}.warnText{color:var(--warning)}.badText{color:var(--bad)}.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}.tbl{width:100%;border-collapse:collapse;font-size:13px;min-width:580px}.tbl th,.tbl td{padding:9px 9px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.tbl th{background:var(--accent-soft);font-size:12px;color:var(--accent)}.tbl td:first-child,.tbl th:first-child{text-align:left}.tbl tbody tr:hover{background:#f8fafd}.tbl .left{text-align:left}.tbl input[type=number]{width:78px;text-align:right;padding:6px}.tbl .sort{cursor:pointer;user-select:none}.stack{display:grid;gap:9px}.frow{display:grid;grid-template-columns:90px 1fr 55px;align-items:center;gap:10px}.frow .bar{height:22px;background:#e7ecf3;border-radius:6px;overflow:hidden}.frow .bar i{display:block;height:100%;background:var(--accent);opacity:.85}.ratio{font-size:12px;color:var(--muted);padding-left:100px}.chip{display:inline-block;background:var(--accent-soft);color:var(--accent);padding:1px 7px;border-radius:5px;font-weight:750}.tag{display:inline-block;border-radius:5px;padding:2px 7px;background:#edf1f7;color:var(--muted);font-size:11px;font-weight:750}.tag.good{color:var(--good);background:var(--goodsoft)}.tag.warn{color:var(--warning);background:var(--warningsoft)}.tag.bad{color:var(--bad);background:var(--badsoft)}.alert{border-radius:9px;font-weight:600;font-size:12px;padding:11px 13px;margin-bottom:13px;background:var(--goodsoft);color:var(--good)}.alert.error{background:var(--badsoft);color:var(--bad)}.empty{text-align:center;color:var(--muted);font-size:13px;padding:25px 7px}.member{display:flex;align-items:center;flex-wrap:wrap;gap:8px;border-top:1px solid var(--line);padding:9px 0}.member:first-child{border-top:0}.member input[type=text]{flex:1 1 170px}.member .actions{display:flex;gap:7px;margin-left:auto}.checkbox{display:inline-flex;gap:7px;align-items:center}.checkbox input{width:auto;accent-color:var(--accent)}.right{margin-left:auto}.minor{font-size:11px;color:var(--muted)}.banner{background:var(--warningsoft);border:1px solid #ead9ae;padding:12px;border-radius:9px;font-size:12px;color:#74520f;margin-bottom:14px}.linkbtn{background:transparent;border:0;color:var(--accent);font-weight:700;padding:3px 2px;text-decoration:underline}.gate{overflow-y:auto;position:fixed;inset:0;z-index:50;background:#e9eeec;display:grid;place-items:center;padding:18px}.loginCard{width:min(100%,440px);border-radius:16px;background:white;box-shadow:0 15px 45px #143c3240;padding:26px}.loginCard h1{color:var(--accent);font-size:24px;margin:0}.loginCard .field{margin-top:15px}.loginCard button{margin-top:18px;width:100%}.loginCard .errmsg{color:var(--bad);font-size:12px;margin-top:12px}.sectionhead{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.helpbox{padding:11px 13px;background:#f7f9fb;border:1px solid var(--line);border-radius:9px;margin-top:12px}.helpbox summary{cursor:pointer;font-weight:700}.tiny{font-size:11px}.hidden-mobile{display:inline}input[type=number]{font-variant-numeric:tabular-nums}@media(max-width:760px){nav{top:45px}.panel{padding:13px}.frow{grid-template-columns:77px 1fr 40px}.ratio{padding-left:87px}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tile b{font-size:22px}.hidden-mobile{display:none}.head{gap:7px}.brand strong{font-size:15px}.head .who{margin-left:auto}.head select{max-width:118px}.pill{padding:3px 7px}.fields{grid-template-columns:repeat(2,minmax(0,1fr))}.fields .wide{grid-column:1 / -1}}@media(max-width:360px){.brand small{display:none}.tiles{gap:7px}.tile{padding:9px}.tabs button{padding:10px 12px}}
+@media(max-width:760px){
+.loginCard input,.fields input,.fields select{font-size:16px}
+.loginCard{padding:20px}
+#saveLog,#createInvite,.loginCard .btn{min-height:44px}
+#saveLog{flex:1 0 100%}
+}
+</style>
+</head>
+<body>
+<!-- 共有モードに切り替えるときだけ、Firebaseのウェブアプリ設定値をここへ入力します。-->
+<script>
+window.YV_FIREBASE_CONFIG = {"apiKey":"AIzaSyCmqf25mbg2VhaToOqga7S1IizQb4MjuRg","authDomain":"youthvision-c80d1.firebaseapp.com","projectId":"youthvision-c80d1","storageBucket":"youthvision-c80d1.firebasestorage.app","messagingSenderId":"629066733852","appId":"1:629066733852:web:874f9e02cda1a1e7a8c2d9","measurementId":"G-GMW751H1JV"};
+/* 例: window.YV_FIREBASE_CONFIG = {apiKey:"...",authDomain:"...firebaseapp.com",projectId:"...",appId:"..."}; */
+</script>
+<header><div class="head">
+  <div class="brand"><strong>YouthVision 2026｜営業ログ</strong><small>大阪支店 · 営業管理</small></div>
+  <div class="who"><small>あなた</small><select id="who" aria-label="担当者"><option>読み込み中</option></select><span id="cloudWho" hidden></span></div>
+  <span class="pill" id="mode">起動中…</span><button id="logout" class="btn sm ghost" hidden>ログアウト</button>
+</div></header>
+<nav aria-label="画面切り替え"><div class="tabs">
+  <button data-tab="my" aria-selected="true">マイ成績</button>
+  <button data-tab="input" aria-selected="false">日報入力</button>
+  <button data-tab="team" aria-selected="false">支店全体</button>
+  <button data-tab="target" aria-selected="false">目標設定</button>
+  <button data-tab="member" aria-selected="false">メンバー</button>
+  <button data-tab="backup" aria-selected="false">データ出力</button>
+</div></nav>
+<main>
+  <div id="flash" class="alert" hidden role="status"></div>
+  <div id="localWarn" class="banner" hidden><strong>この端末だけの試用モードです。</strong> データはブラウザに保存され、別のスマホ・パソコンや他のメンバーとは共有されません。実運用前にログイン付き共有設定を行ってください。</div>
+  <section data-sec="my">
+    <div class="panel"><h3><span id="myName">担当者</span> さんの成績 <span class="grow"></span><input id="myMonth" type="month" aria-label="マイ成績の月"></h3><div class="tiles" id="myTiles"></div></div>
+    <div class="panel"><h3>目標に対する進捗 <span id="paceText" class="subtle"></span></h3><div class="scroll"><table class="tbl" id="progressTable"></table></div><p class="note">達成ペースの色は、月の経過日数と比較して判定します。</p></div>
+    <div class="panel"><h3>歩留まり <span class="subtle">どの段階で止まっているか</span></h3><div class="stack" id="funnel"></div></div>
+    <div class="panel"><h3>商材別の案件状況 <span class="subtle">商談記録から集計（日報の契約数とは別です）</span></h3><div class="scroll"><table class="tbl" id="productTable"></table></div></div>
+    <div class="panel"><h3 id="dealFormTitle">商談を登録する <span class="subtle">商談・申込・開通を個別に管理</span></h3>
+      <div class="fields">
+        <label class="field">商談日<input type="date" id="dealDate"></label>
+        <label class="field">案件コード<input type="text" id="dealRef" maxlength="60" placeholder="例：案件001"></label>
+        <label class="field">通信商材<select id="dealProduct"><option>NURO光</option><option>auひかり</option><option>So-net光</option><option>BIGLOBE光</option><option>SoftBank Air</option><option>ドコモ光</option><option>その他</option></select></label>
+        <label class="field">状況<select id="dealStatus"><option>予定</option><option>商談済</option><option>申込</option><option>開通</option><option>失注</option><option>取消</option></select></label>
+        <label class="field wide">備考（個人情報は記入しない）<input type="text" id="dealNote" maxlength="180" placeholder="例：工事日調整中／再訪問希望"></label>
+        <button class="btn" id="saveDeal">登録する</button><button class="btn ghost" id="cancelDealEdit" hidden>編集をやめる</button>
+      </div>
+      <p class="note" style="margin-top:8px">日報の数字と案件記録は別管理です。日報入力で「この日の商談を反映」を押すと当日の案件数を取り込めます。氏名・住所・電話番号は入力しないでください。</p>
+      <div class="scroll" style="margin-top:12px"><table class="tbl" id="dealTable"></table></div>
+    </div>
+  </section>
+  <section data-sec="input" hidden>
+    <div class="panel"><h2>日報を入力</h2><p class="note">担当者はログイン中のアカウントです。件数がない欄は空欄のままで保存できます。</p>
+      <div class="fields">
+        <label class="field">日付<input type="date" id="logDate"></label>
+        <label class="field">対面数<input type="number" inputmode="numeric" id="logFaces" min="0" max="10000" placeholder="0"></label>
+        <label class="field">アポ数<input type="number" inputmode="numeric" id="logAppointments" min="0" max="10000" placeholder="0"></label>
+        <label class="field">商談数<input type="number" inputmode="numeric" id="logMeetings" min="0" max="10000" placeholder="0"></label>
+        <label class="field">契約数（申込）<input type="number" inputmode="numeric" id="logContracts" min="0" max="10000" placeholder="0"></label>
+      </div>
+      <div class="row" style="margin-top:13px">
+        <span class="subtle" style="font-weight:700">その日の区分</span>
+        <label class="checkbox"><input id="logWork" type="checkbox" checked>出勤</label>
+        <label class="checkbox"><input id="logTraining" type="checkbox">研修</label>
+        <span class="grow"></span>
+        <button class="btn ghost sm" id="fillDeals">この日の商談を反映</button>
+        <button class="btn" id="saveLog">日報を保存</button>
+      </div>
+      <p class="note" style="margin-top:9px">同じ日付・同じメンバーの日報は上書きされます。出勤と研修は両方選べます。</p>
+    </div>
+    <div class="panel"><h3>日報の入力履歴 <span class="subtle">自分の日報のみ編集できます</span><span class="grow"></span><input type="month" id="historyMonth" aria-label="履歴の月"></h3><div class="scroll"><table class="tbl" id="historyTable"></table></div></div>
+  </section>
+  <section data-sec="team" hidden>
+    <div class="panel"><h3>支店全体 <span class="grow"></span><input type="month" id="teamMonth" aria-label="支店全体の月"></h3><div class="tiles" id="teamTiles"></div></div>
+    <div class="panel"><h3>メンバー別 <span class="subtle">見出しを押すと並べ替え</span></h3><div class="scroll"><table class="tbl" id="teamTable"></table></div></div>
+    <div class="panel"><h3>週別の推移 <span class="subtle">土曜日始まり</span></h3><div class="scroll"><table class="tbl" id="weekTable"></table></div></div>
+    <div class="panel"><h3>商材別の案件数 <span class="subtle">商談登録から集計</span></h3><div class="scroll"><table class="tbl" id="teamProducts"></table></div></div>
+  </section>
+  <section data-sec="target" hidden>
+    <div class="panel"><h3>目標設定 <span class="grow"></span><input type="month" id="goalMonth" aria-label="目標月"><button class="btn" id="saveGoals">目標を保存</button></h3><p class="note" style="margin:0 0 12px">メンバーごと・月ごとに設定。変更した欄だけ保存します。空欄は0です。</p><div class="scroll"><table class="tbl" id="goalsTable"></table></div></div>
+  </section>
+  <section data-sec="member" hidden>
+    <div class="panel" id="inviteAdminPanel" hidden><h3>📨 グループ用の招待URL</h3><p class="note" style="margin-bottom:10px">URLをLINEグループに送れば、メンバーは自分で登録できます。招待URLは7日後に期限切れになります。URLを知っている人は参加できるため、社外に転送しないでください。</p><button class="btn" id="createInvite">7日間有効な招待URLを作る</button><div id="inviteAdminList" style="margin-top:11px"></div></div>
+    <div class="panel" id="manualMemberPanel"><h3>メンバーを追加</h3><div class="fields">
+      <label class="field">氏名<input type="text" id="newName" maxlength="50" placeholder="例：山田 太郎"></label>
+      <label class="field cloudOnly" hidden>ログイン用メール<input type="email" id="newEmail" autocomplete="off" placeholder="staff@example.com"></label>
+      <label class="field cloudOnly" hidden>仮パスワード（12文字以上）<input type="password" id="newPassword" minlength="12" autocomplete="new-password"></label>
+      <button class="btn" id="addMember">追加する</button>
+    </div><p class="note" style="margin-top:9px" id="memberHelp">試用モードではメンバー名だけで追加できます。</p></div>
+
+    <div class="panel"><h3>メンバー一覧 <span class="subtle" id="memberCount"></span></h3><p class="note">メンバーを外しても過去の実績は削除しません。共有モードでは管理者だけが追加・編集できます。</p><div id="memberList" style="margin-top:11px"></div></div>
+  </section>
+  <section data-sec="backup" hidden>
+    <div class="panel"><h2>データ出力・バックアップ</h2><p class="note">CSVはExcelなどで閲覧できます。UTF-8（BOM付き）。この端末のみの試用モードではJSONファイルに全データを保存し、復元できます。</p><div class="row" style="margin-top:15px"><button class="btn" id="exportLogs">日報CSV</button><button class="btn ghost" id="exportDeals">商談CSV</button><button class="btn ghost" id="exportGoals">目標CSV</button></div></div>
+    <div class="panel localOnly"><h3>試用データの保管・復元</h3><div class="row"><button id="exportJSON" class="btn ghost">JSONバックアップを保存</button><label class="btn ghost" style="cursor:pointer">JSONから復元<input type="file" id="importJSON" accept="application/json,.json" hidden></label></div><p class="note" style="margin-top:8px">復元すると、この端末の既存の試用データは置き換わります。</p></div>
+    <div class="panel"><h3>運用上の注意</h3><p class="note">氏名・住所・電話番号などの顧客個人情報は、ここには登録しない運用を推奨します。共有モードで実運用する際は、担当者ごとのアカウントとFirestoreのセキュリティルールを必ず設定してください。ダッシュボードの契約数は日報の入力値で集計しています。</p></div>
+  </section>
+</main>
+<div class="gate" id="loginGate" hidden><form id="loginForm" class="loginCard"><h1>YouthVision</h1><p class="note">大阪支店 営業ログ｜メンバーログイン</p><label class="field">メールアドレス<input required type="email" id="loginEmail" autocomplete="username"></label><label class="field">パスワード<input required type="password" id="loginPassword" autocomplete="current-password"></label><button class="btn" id="loginButton">ログイン</button><div id="loginError" class="errmsg" role="alert"></div><div class="row" style="margin-top:9px;justify-content:space-between"><button type="button" id="resetPassword" class="linkbtn">パスワードを忘れた</button><button type="button" id="retryActivation" class="linkbtn" hidden>メール認証後に再確認</button></div><label class="field" id="inviteNameBox" hidden>あなたのお名前<input type="text" id="inviteName" maxlength="50" placeholder="例：山田 太郎" autocomplete="name"></label><button type="button" id="inviteSignup" class="btn ghost" hidden>初回登録してチームに参加</button><button type="button" id="ownerSignup" class="btn ghost" hidden>初回のみ：代表アカウントを作る</button><button type="button" id="switchUser" class="btn ghost">別のアカウントを使う</button><p class="note" style="margin-top:14px">スタッフは代表から届いた招待URLで登録するか、代表がアカウントを発行します。</p></form></div>
+<script>
+(function(){'use strict';
+const FBCONFIG=window.YV_FIREBASE_CONFIG;
+const OWNER_SETUP=new URLSearchParams(location.search).get('setup')==='1';
+const INVITE_CODE=(()=>{try{const v=new URL(location.href).searchParams.get('invite')||'';return /^[a-f0-9]{32}$/.test(v)?v:''}catch{return ''}})();
+const CLOUD=!!(FBCONFIG&&FBCONFIG.apiKey&&FBCONFIG.projectId);
+const KEY='yv-comm-saleslog-v1';
+const mDef=[{key:'faces',label:'対面数'},{key:'appointments',label:'アポ数'},{key:'meetings',label:'商談数'},{key:'contracts',label:'契約数'},{key:'work',label:'出勤数'},{key:'training',label:'研修数'}];
+const products=['NURO光','auひかり','So-net光','BIGLOBE光','SoftBank Air','ドコモ光','その他'];
+const $=id=>document.getElementById(id);
+const today=(()=>{let d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')})();
+const monthNow=today.slice(0,7);
+const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=n=>Number.isFinite(+n)?Math.max(0,Math.floor(+n)):0;
+const ptxt=(n,d)=>d>0?(100*n/d).toFixed(1)+'%':'—';
+const dateText=s=>s?Number(s.slice(5,7))+'/'+Number(s.slice(8,10)):'';
+const ID=()=>typeof crypto!=='undefined'&&crypto.randomUUID?crypto.randomUUID():'id'+Date.now().toString(36)+Math.random().toString(36).slice(2);
+const makeLocal=()=>({members:[{id:'local-admin',name:'管理者',email:'',role:'admin',active:true}],logs:[],deals:[],targets:[],meId:'local-admin'});
+let state=makeLocal(),activeTab='my',editingDealId='',dirty={},sortKey='contracts',sortDir=-1,busy=false;
+let db=null,auth=null,firebase=null,unsub=[],secondaryApp=null,secondaryAuth=null;
+let invitationRecords=[];
+let logEdited=false;
+let retryUserAuth=async()=>{};
+const isAdmin=()=>!CLOUD||state.members.find(x=>x.id===state.meId)?.role==='admin';
+const liveMembers=()=>state.members.filter(x=>x.active!==false);
+const myMember=()=>state.members.find(m=>m.id===state.meId);
+const memo=()=>{if(!CLOUD){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(err){console.warn('保存が利用できません',err)}}};
+const monthInput=id=>$(id).value||monthNow;
+function message(s,error=false){const el=$('flash');el.textContent=s;el.hidden=false;el.className='alert'+(error?' error':'');clearTimeout(message.timer);message.timer=setTimeout(()=>el.hidden=true,4500)}
+function count(owner,month,from='',to=''){
+ const rows=state.logs.filter(l=>(!owner||l.ownerId===owner)&&(!month||l.date?.startsWith(month))&&(!from||l.date>=from)&&(!to||l.date<=to));
+ return Object.fromEntries(mDef.map(m=>[m.key,rows.reduce((s,x)=>s+num(x[m.key]),0)]));
+}
+function goalFor(uid,ym){return state.targets.find(t=>t.ownerId===uid&&t.month===ym)||{};}
+function progress(ym){if(ym<monthNow)return 1;if(ym>monthNow)return 0;const [y,m]=ym.split('-').map(Number);return new Date().getDate()/new Date(y,m,0).getDate();}
+function progClass(value,target,p){if(!target)return '';let v=value/target;return v>=p*.95?'good':v>=p*.7?'warn':'bad';}
+function rateCell(value,target,p){return target?`<span class="${progClass(value,target,p)}Text"><b>${Math.round(value/target*100)}%</b></span>`:'—';}
+function sumTotals(person,ym){return count(person,ym)}
+function singleTile(m,c,t,p){const a=t?progClass(c,t,p):'';return `<div class="tile"><span class="lbl">${m.label}</span><b class="${a}Text">${c}${t?`<span class="note"> / ${t}</span>`:''}</b>${t?`<div class="progress ${a}"><i style="width:${Math.min(100,c/t*100)}%"></i></div><span class="note">達成 ${Math.round(c/t*100)}%</span>`:'<span class="note">目標未設定</span>'}</div>`}
+function dealCounts(person,date){const ds=state.deals.filter(d=>d.ownerId===person&&d.date===date);return {meetings:ds.filter(d=>d.status!=='予定').length,contracts:ds.filter(d=>['申込','開通'].includes(d.status)).length};}
+function productBreakdown(uid,ym){return products.map(p=>{
+ const ds=state.deals.filter(d=>(!uid||d.ownerId===uid)&&d.date?.startsWith(ym)&&d.product===p);
+ return {product:p,meetings:ds.filter(d=>d.status!=='予定').length,applications:ds.filter(d=>['申込','開通'].includes(d.status)).length,opened:ds.filter(d=>d.status==='開通').length,losses:ds.filter(d=>['失注','取消'].includes(d.status)).length};
+ }).filter(x=>x.meetings||x.applications||x.opened||x.losses)}
+function productHTML(uid,ym){const list=productBreakdown(uid,ym);return `<thead><tr><th>商材</th><th>商談</th><th>申込中＋開通</th><th>開通</th><th>失注・取消</th></tr></thead><tbody>`+(list.length?list.map(r=>`<tr><td>${safe(r.product)}</td><td>${r.meetings}</td><td>${r.applications}</td><td>${r.opened}</td><td>${r.losses}</td></tr>`).join(''):'<tr><td colspan="5" class="empty">この月の案件はまだありません</td></tr>')+'</tbody>'}
+function renderMy(){
+ const ym=monthInput('myMonth'),member=myMember(),name=member?.name||'担当者',cur=sumTotals(state.meId,ym),goal=goalFor(state.meId,ym),p=progress(ym);
+ $('myName').textContent=name;$('paceText').textContent=`月の経過 ${Math.round(p*100)}%`;
+ $('myTiles').innerHTML=mDef.map(m=>singleTile(m,cur[m.key],num(goal[m.key]),p)).join('');
+ const [year,month]=ym.split('-').map(Number);const remaining=ym===monthNow?Math.max(0,new Date(year,month,0).getDate()-new Date().getDate()+1):0;
+ $('progressTable').innerHTML='<thead><tr><th>指標</th><th>目標</th><th>実績</th><th>達成率</th><th>残り</th>'+(remaining?'<th>残り1日あたり</th>':'')+'</tr></thead><tbody>'+mDef.map(m=>{const t=num(goal[m.key]),c=cur[m.key],r=Math.max(0,t-c);return `<tr><td>${m.label}</td><td>${t||'—'}</td><td><b>${c}</b></td><td>${rateCell(c,t,p)}</td><td>${t?r:'—'}</td>${remaining?`<td>${t&&r?(r/remaining).toFixed(1):'—'}</td>`:''}</tr>`}).join('')+'</tbody>';
+ const steps=mDef.slice(0,4);const max=Math.max(1,cur.faces);$('funnel').innerHTML=steps.map((m,i)=>`<div class="frow"><span>${m.label}</span><span class="bar"><i style="width:${Math.min(100,cur[m.key]/max*100)}%"></i></span><b style="text-align:right">${cur[m.key]}</b></div>${i<3?`<div class="ratio">↓ ${['対面→アポ率','アポ→商談率','商談→契約率'][i]} <span class="chip">${ptxt(cur[steps[i+1].key],cur[m.key])}</span></div>`:''}`).join('');
+ $('productTable').innerHTML=productHTML(state.meId,ym);
+ const ds=state.deals.filter(d=>d.ownerId===state.meId&&d.date?.startsWith(ym)).sort((a,b)=>b.date.localeCompare(a.date));
+ $('dealTable').innerHTML='<thead><tr><th>日付</th><th class="left">案件コード</th><th class="left">商材</th><th class="left">状況</th><th class="left">備考</th><th>操作</th></tr></thead><tbody>'+(ds.length?ds.map(d=>`<tr><td>${dateText(d.date)}</td><td class="left">${safe(d.ref||'—')}</td><td class="left">${safe(d.product)}</td><td class="left"><span class="tag ${d.status==='開通'?'good':d.status==='申込'?'warn':d.status==='失注'||d.status==='取消'?'bad':''}">${safe(d.status)}</span></td><td class="left">${safe(d.note||'')}</td><td><button class="btn ghost sm" data-edit-deal="${safe(d.id)}">編集</button> <button class="btn warn sm" data-del-deal="${safe(d.id)}">削除</button></td></tr>`).join(''):'<tr><td colspan="6" class="empty">商談登録はありません</td></tr>')+'</tbody>';
+}
+function renderInput(){const ym=monthInput('historyMonth');const list=state.logs.filter(x=>x.ownerId===state.meId&&x.date?.startsWith(ym)).sort((a,b)=>b.date.localeCompare(a.date));
+ $('historyTable').innerHTML='<thead><tr><th>日付</th><th>対面数</th><th>アポ</th><th>商談</th><th>契約</th><th>出勤</th><th>研修</th><th>操作</th></tr></thead><tbody>'+(list.length?list.map(l=>`<tr><td>${safe(l.date)}</td><td>${num(l.faces)}</td><td>${num(l.appointments)}</td><td>${num(l.meetings)}</td><td>${num(l.contracts)}</td><td>${l.work?'◯':'—'}</td><td>${l.training?'◯':'—'}</td><td><button class="btn ghost sm" data-edit-log="${safe(l.date)}">編集</button></td></tr>`).join(''):'<tr><td colspan="8" class="empty">日報はまだありません</td></tr>')+'</tbody>';
+}
+function renderTeam(){
+ const ym=monthInput('teamMonth'),p=progress(ym),members=liveMembers(),all=count('',ym),goals=Object.fromEntries(mDef.map(m=>[m.key,members.reduce((s,x)=>s+num(goalFor(x.id,ym)[m.key]),0)]));
+ $('teamTiles').innerHTML=mDef.map(m=>singleTile(m,all[m.key],goals[m.key],p)).join('');
+ const rows=members.map(member=>{const r=count(member.id,ym),g=goalFor(member.id,ym),rate=num(g.contracts)?r.contracts/num(g.contracts):-1;return {...member,r,g,rate}});
+ rows.sort((a,b)=>{let x=sortKey==='rate'?a.rate:a.r[sortKey],y=sortKey==='rate'?b.rate:b.r[sortKey];return (x-y)*sortDir||a.name.localeCompare(b.name,'ja')});
+ const head=mDef.map(m=>`<th class="sort" data-sort="${m.key}">${m.label}${sortKey===m.key?(sortDir<0?' ▼':' ▲'):''}</th>`).join('')+`<th class="sort" data-sort="rate">契約達成率${sortKey==='rate'?(sortDir<0?' ▼':' ▲'):''}</th><th>対面→アポ</th><th>アポ→商談</th><th>商談→契約</th>`;
+ const renderRow=(name,r,g,rate,total=false)=>`<tr ${total?'style="background:#f8fafd"':''}><td><b>${safe(name)}</b></td>${mDef.map(m=>`<td>${r[m.key]}${num(g[m.key])?`<span class="note"> /${num(g[m.key])}</span>`:''}</td>`).join('')}<td>${num(g.contracts)?rateCell(r.contracts,num(g.contracts),p):'—'}</td><td>${ptxt(r.appointments,r.faces)}</td><td>${ptxt(r.meetings,r.appointments)}</td><td>${ptxt(r.contracts,r.meetings)}</td></tr>`;
+ $('teamTable').innerHTML='<thead><tr><th>メンバー</th>'+head+'</tr></thead><tbody>'+rows.map(x=>renderRow(x.name,x.r,x.g,x.rate)).join('')+renderRow('合計',all,goals,0,true)+'</tbody>';
+ const satStart=iso=>{const dt=new Date(iso+'T12:00:00');dt.setDate(dt.getDate()-(dt.getDay()+1)%7);return [dt.getFullYear(),String(dt.getMonth()+1).padStart(2,'0'),String(dt.getDate()).padStart(2,'0')].join('-')};
+ const weekKeys=[...new Set(state.logs.filter(l=>l.date?.startsWith(ym)).map(l=>satStart(l.date)))].sort();
+ $('weekTable').innerHTML='<thead><tr><th>週</th>'+mDef.map(m=>'<th>'+m.label+'</th>').join('')+'<th>対面→アポ</th><th>商談→契約</th></tr></thead><tbody>'+(weekKeys.length?weekKeys.map(k=>{const dt=new Date(k+'T12:00:00');dt.setDate(dt.getDate()+6);const end=[dt.getFullYear(),String(dt.getMonth()+1).padStart(2,'0'),String(dt.getDate()).padStart(2,'0')].join('-');const ls=state.logs.filter(l=>l.date?.startsWith(ym)&&l.date>=k&&l.date<=end);const c=Object.fromEntries(mDef.map(m=>[m.key,ls.reduce((s,l)=>s+num(l[m.key]),0)]));return `<tr><td>${dateText(k)}〜${dateText(end)}</td>${mDef.map(m=>`<td>${c[m.key]}</td>`).join('')}<td>${ptxt(c.appointments,c.faces)}</td><td>${ptxt(c.contracts,c.meetings)}</td></tr>`}).join(''):'<tr><td colspan="9" class="empty">この月の入力はありません</td></tr>')+'</tbody>';
+ $('teamProducts').innerHTML=productHTML('',ym);
+}
+function renderGoals(){const ym=monthInput('goalMonth');const admin=isAdmin();$('saveGoals').hidden=!admin;$('goalsTable').innerHTML='<thead><tr><th>メンバー</th>'+mDef.map(m=>'<th>'+m.label+'</th>').join('')+'</tr></thead><tbody>'+liveMembers().map(x=>{const g=goalFor(x.id,ym);return `<tr><td><b>${safe(x.name)}</b></td>`+mDef.map(m=>{const key=x.id+'::'+ym+'::'+m.key;const val=key in dirty?dirty[key]:g[m.key]??0;return `<td>${admin?`<input type="number" min="0" max="10000" data-goal-owner="${safe(x.id)}" data-goal-key="${m.key}" value="${num(val)||''}" aria-label="${safe(x.name)} ${m.label}">`:num(val)}</td>`}).join('')+'</tr>'}).join('')+'</tbody>';
+}
+function renderInvites(){
+ const area=$('inviteAdminList');if(!CLOUD||!isAdmin()){area.textContent='';return}
+ const sorted=[...invitationRecords].sort((a,b)=>b.createdAt-a.createdAt);
+ area.innerHTML=sorted.map(item=>{
+   const active=item.enabled===true && item.expiresAt?.toMillis?.()>Date.now();
+   const url=location.origin+location.pathname+'?invite='+encodeURIComponent(item.id);
+   const until=item.expiresAt?.toDate?.()?.toLocaleString('ja-JP')||'期限不明';
+   return `<div class="helpbox"><p class="note" style="margin:0 0 5px">${active?'有効':'無効・期限切れ'}／期限 ${safe(until)}</p><div class="row"><input type="text" readonly class="input" value="${safe(url)}" aria-label="招待URL" style="flex:1 1 230px"><button type="button" class="btn ghost sm" data-copy-invite="${safe(item.id)}">コピー</button>${active?`<button type="button" class="btn warn sm" data-revoke-invite="${safe(item.id)}">無効にする</button>`:''}</div></div>`
+ }).join('')||'<p class="note">招待URLはまだありません。</p>';
+}
+function renderMembers(){const admin=isAdmin();$('manualMemberPanel').hidden=!admin;$('inviteAdminPanel').hidden=!CLOUD||!admin;renderInvites();$('memberCount').textContent=`${liveMembers().length}名`;document.querySelectorAll('.cloudOnly').forEach(x=>x.hidden=!CLOUD);$('memberHelp').textContent=CLOUD?'追加するとログイン用アカウントが作成されます。仮パスワードは本人に安全な方法で伝えてください。':'試用モードではメンバー名を追加できます。';$('addMember').hidden=!admin;['newName','newEmail','newPassword'].forEach(id=>$(id).disabled=!admin);
+ $('memberList').innerHTML=state.members.map(m=>`<div class="member"><input type="text" aria-label="名前" data-name-id="${safe(m.id)}" value="${safe(m.name)}" ${admin?'':'disabled'}><span class="minor">${m.role==='admin'?'管理者':admin&&m.email?safe(m.email):'メンバー'}${m.active===false?'・無効':''}</span><span class="actions">${admin?`<button class="btn ghost sm" data-rename="${safe(m.id)}">名前変更</button>${CLOUD&&m.email?`<button class="btn ghost sm" data-reset-member="${safe(m.id)}">再設定メール</button>`:''}<button class="btn ${m.active===false?'ghost':'warn'} sm" data-toggle-member="${safe(m.id)}" ${m.id===state.meId?'disabled title="自分自身は無効化できません"':''}>${m.active===false?'復帰':'外す'}</button>`:''}</span></div>`).join('');
+}
+function renderUser(){const member=myMember();$('who').hidden=CLOUD;$('cloudWho').hidden=!CLOUD;$('cloudWho').textContent=member?.name||'未登録';if(!CLOUD){const list=liveMembers();$('who').innerHTML=list.map(m=>`<option value="${safe(m.id)}">${safe(m.name)}</option>`).join('');$('who').value=state.meId;}$('localWarn').hidden=CLOUD;document.querySelectorAll('.localOnly').forEach(x=>x.hidden=CLOUD);$('logout').hidden=!CLOUD;}
+function renderAll(){if(!CLOUD&&!myMember()&&liveMembers().length){state.meId=liveMembers()[0].id;memo();}renderUser();renderMy();renderInput();renderTeam();renderGoals();renderMembers();}
+function tab(which){activeTab=which;document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===which)));document.querySelectorAll('[data-sec]').forEach(s=>s.hidden=s.dataset.sec!==which);if(!CLOUD){try{localStorage.setItem('yv-log-tab',which)}catch(err){}}}
+function setMode(t,cl=''){const e=$('mode');e.textContent=t;e.className='pill'+(cl?' '+cl:'');}
+async function waitBusy(fn){if(busy)return;busy=true;try{await fn();renderAll()}catch(e){console.error(e);message(e?.message||'操作に失敗しました',true)}finally{busy=false}}
+async function putLog(log){if(CLOUD){await firebase.setDoc(firebase.doc(db,'logs',log.id),log)}else{state.logs=state.logs.filter(l=>l.id!==log.id);state.logs.push(log);memo();}}
+async function putDeal(d){if(CLOUD)await firebase.setDoc(firebase.doc(db,'deals',d.id),d);else{state.deals=state.deals.filter(x=>x.id!==d.id);state.deals.push(d);memo()}}
+async function eraseDeal(d){if(CLOUD)await firebase.deleteDoc(firebase.doc(db,'deals',d.id));else{state.deals=state.deals.filter(x=>x.id!==d.id);memo()}}
+async function putMember(m){if(CLOUD)await firebase.updateDoc(firebase.doc(db,'users',m.id),{name:m.name,active:m.active});else{const j=state.members.findIndex(x=>x.id===m.id);if(j>=0)state.members[j]=m;memo()}}
+function clearDeal(){editingDealId='';$('dealDate').value=today;$('dealRef').value='';$('dealProduct').value=products[0];$('dealStatus').value='予定';$('dealNote').value='';$('saveDeal').textContent='登録する';$('cancelDealEdit').hidden=true;}
+function fillLog(date,openTab=true){const log=state.logs.find(l=>l.ownerId===state.meId&&l.date===date);$('logDate').value=date;[['logFaces','faces'],['logAppointments','appointments'],['logMeetings','meetings'],['logContracts','contracts']].forEach(([id,key])=>$(id).value=log?.[key]??'');$('logWork').checked=log?!!log.work:true;$('logTraining').checked=log?!!log.training:false;if(openTab){tab('input');window.scrollTo({top:0,behavior:'smooth'})}}
+function editDeal(id){const d=state.deals.find(x=>x.id===id&&x.ownerId===state.meId);if(!d)return;editingDealId=id;$('dealDate').value=d.date;$('dealRef').value=d.ref||'';$('dealProduct').value=d.product;$('dealStatus').value=d.status;$('dealNote').value=d.note||'';$('saveDeal').textContent='変更を保存';$('cancelDealEdit').hidden=false;tab('my');$('dealFormTitle').scrollIntoView({behavior:'smooth',block:'start'});}
+const dl=(name,content,mime)=>{const blob=new Blob([content],{type:mime}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000)};
+function csv(rows,fields){const quote=v=>'"'+String(v??'').replaceAll('"','""')+'"';return '\ufeff'+[fields.map(f=>quote(f[0])).join(','),...rows.map(row=>fields.map(f=>quote(row[f[1]])).join(','))].join('\r\n')}
+function exportFile(kind){const n=id=>state.members.find(x=>x.id===id)?.name||id;let rows=[],fields=[];
+ if(kind==='logs'){rows=state.logs.map(l=>({...l,name:n(l.ownerId)})).sort((a,b)=>a.date.localeCompare(b.date));fields=[['日付','date'],['担当者','name'],['対面数','faces'],['アポ数','appointments'],['商談数','meetings'],['契約数','contracts'],['出勤','work'],['研修','training']]} 
+ if(kind==='deals'){rows=state.deals.map(x=>({...x,name:n(x.ownerId)})).sort((a,b)=>a.date.localeCompare(b.date));fields=[['日付','date'],['担当者','name'],['案件コード','ref'],['商材','product'],['状況','status'],['備考','note']]}
+ if(kind==='targets'){rows=state.targets.map(x=>({...x,name:n(x.ownerId)})).sort((a,b)=>a.month.localeCompare(b.month));fields=[['対象月','month'],['担当者','name'],...mDef.map(m=>[m.label,m.key])]}
+ dl(`YouthVision_${kind}_${today}.csv`,csv(rows,fields),'text/csv;charset=utf-8');message('CSVを保存しました');}
+function listeners(){
+ document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>tab(b.dataset.tab)));
+ $('who').addEventListener('change',()=>{state.meId=$('who').value;memo();renderAll()});
+ ['myMonth','historyMonth','teamMonth'].forEach(id=>$(id).addEventListener('change',renderAll));$('goalMonth').addEventListener('change',renderGoals);
+ document.querySelector('[data-sec=input]').addEventListener('input',()=>{logEdited=true});
+ $('logDate').addEventListener('change',()=>fillLog($('logDate').value,false));
+ $('saveLog').addEventListener('click',()=>waitBusy(async()=>{const date=$('logDate').value;if(!date||!/^\d{4}-\d{2}-\d{2}$/.test(date))throw Error('日付を入力してください');let l={id:state.meId+'__'+date,ownerId:state.meId,date,faces:num($('logFaces').value),appointments:num($('logAppointments').value),meetings:num($('logMeetings').value),contracts:num($('logContracts').value),work:$('logWork').checked?1:0,training:$('logTraining').checked?1:0};for(const key of ['faces','appointments','meetings','contracts'])if(l[key]>10000)throw Error('各件数は10,000以下にしてください');await putLog(l);message(`${dateText(date)}の日報を保存しました`)}));
+ $('fillDeals').addEventListener('click',()=>{const date=$('logDate').value;if(!date)return message('先に日付を選択してください',true);const c=dealCounts(state.meId,date);$('logMeetings').value=c.meetings;$('logContracts').value=c.contracts;message(`商談 ${c.meetings}件・申込 ${c.contracts}件を反映しました`)});
+ $('saveDeal').addEventListener('click',()=>waitBusy(async()=>{const date=$('dealDate').value;if(!date)throw Error('商談日を入力してください');const ref=$('dealRef').value.trim();if(!ref)throw Error('案件コードを入力してください');const d={id:editingDealId||ID(),ownerId:state.meId,date,ref,product:$('dealProduct').value,status:$('dealStatus').value,note:$('dealNote').value.trim()};await putDeal(d);clearDeal();message('商談を保存しました')}));
+ $('cancelDealEdit').addEventListener('click',clearDeal);
+ $('goalsTable').addEventListener('input',e=>{const t=e.target.closest('[data-goal-owner]');if(!t)return;const k=t.dataset.goalOwner+'::'+monthInput('goalMonth')+'::'+t.dataset.goalKey;dirty[k]=num(t.value)});
+ $('saveGoals').addEventListener('click',()=>waitBusy(async()=>{if(!isAdmin())throw Error('管理者のみ変更できます');const ym=monthInput('goalMonth');const entries=Object.entries(dirty).filter(([k])=>k.split('::')[1]===ym);if(!entries.length)return message('変更した目標はありません');if(CLOUD){const batch=firebase.writeBatch(db);const grouping={};for(const [k,v] of entries){const [ownerId,month,key]=k.split('::');const id=ownerId+'__'+month;grouping[id]??={ownerId,month};grouping[id][key]=v}for(const [id,record] of Object.entries(grouping))batch.set(firebase.doc(db,'targets',id),record,{merge:true});await batch.commit()}else{for(const [k,v] of entries){const [ownerId,month,key]=k.split('::');let g=state.targets.find(t=>t.ownerId===ownerId&&t.month===month);if(!g){g={ownerId,month};state.targets.push(g)}g[key]=v}memo()}entries.forEach(([k])=>delete dirty[k]);message('目標を保存しました')}));
+ $('addMember').addEventListener('click',()=>waitBusy(async()=>{if(!isAdmin())throw Error('管理者のみ変更できます');const name=$('newName').value.trim();if(!name)throw Error('氏名を入力してください');if(CLOUD){const email=$('newEmail').value.trim(),pw=$('newPassword').value;if(!email.includes('@')||pw.length<12)throw Error('メールアドレスと12文字以上の仮パスワードを入力してください');if(!secondaryAuth){secondaryApp=firebase.initializeApp(FBCONFIG,'staff-creator');secondaryAuth=firebase.getAuth(secondaryApp)}const cred=await firebase.createUserWithEmailAndPassword(secondaryAuth,email,pw);try{await firebase.setDoc(firebase.doc(db,'users',cred.user.uid),{name,email,role:'member',active:true,createdAt:Date.now()})}finally{await firebase.signOut(secondaryAuth)}message(`${name}さんのアカウントを登録しました`)}else{if(state.members.some(m=>m.name===name&&m.active))throw Error('同名のメンバーがいます');state.members.push({id:ID(),name,role:'member',active:true,email:''});memo();message(`${name}さんを追加しました`)}$('newName').value='';$('newEmail').value='';$('newPassword').value=''}));
+ $('createInvite').addEventListener('click',()=>waitBusy(async()=>{
+   if(!CLOUD||!isAdmin())throw Error('代表のみ作成できます');
+   const code=crypto.randomUUID().replaceAll('-','');
+   if(!/^[a-f0-9]{32}$/.test(code))throw Error('招待コードの生成に失敗しました');
+   await firebase.setDoc(firebase.doc(db,'invitations',code),{
+      enabled:true,createdAt:Date.now(),createdBy:state.meId,
+      expiresAt:firebase.Timestamp.fromMillis(Date.now()+7*24*3600*1000)});
+   message('招待URLを作成しました。下の「コピー」でLINEに送れます。');
+ }));
+ document.addEventListener('click',e=>{
+  const copy=e.target.closest('[data-copy-invite]');if(copy){const code=copy.dataset.copyInvite;const url=location.origin+location.pathname+'?invite='+code;const input=copy.closest('.row')?.querySelector('input');if(navigator.clipboard?.writeText){navigator.clipboard.writeText(url).then(()=>message('招待URLをコピーしました')).catch(()=>{input?.select();message('コピーできない場合はURLを長押ししてコピーしてください',true)})}else{input?.select();message('表示されたURLを長押ししてコピーしてください')}return}
+  const revoke=e.target.closest('[data-revoke-invite]');if(revoke){if(!isAdmin()||!confirm('この招待URLを無効にしますか？'))return;return waitBusy(async()=>{await firebase.updateDoc(firebase.doc(db,'invitations',revoke.dataset.revokeInvite),{enabled:false});message('招待URLを無効にしました')})}
+  const log=e.target.closest('[data-edit-log]');if(log)return fillLog(log.dataset.editLog);
+  const deal=e.target.closest('[data-edit-deal]');if(deal)return editDeal(deal.dataset.editDeal);
+  const del=e.target.closest('[data-del-deal]');if(del){const d=state.deals.find(x=>x.id===del.dataset.delDeal);if(!d||d.ownerId!==state.meId)return;if(!confirm('この案件を削除しますか？'))return;return waitBusy(async()=>{await eraseDeal(d);message('案件を削除しました')})}
+  const sorter=e.target.closest('[data-sort]');if(sorter){const key=sorter.dataset.sort;if(key===sortKey)sortDir*=-1;else{sortKey=key;sortDir=-1}return renderTeam()}
+  const ren=e.target.closest('[data-rename]');if(ren){const m=state.members.find(x=>x.id===ren.dataset.rename),box=document.querySelector('[data-name-id="'+ren.dataset.rename+'"]');if(!m||!isAdmin())return;const name=box.value.trim();if(!name)return message('名前を入力してください',true);return waitBusy(async()=>{await putMember({...m,name});message('名前を変更しました')})}
+  const resetMem=e.target.closest('[data-reset-member]');if(resetMem){const m=state.members.find(x=>x.id===resetMem.dataset.resetMember);if(!m?.email||!isAdmin())return;return waitBusy(async()=>{await firebase.sendPasswordResetEmail(auth,m.email);message('再設定メールを送信しました')})}
+  const tog=e.target.closest('[data-toggle-member]');if(tog){const m=state.members.find(x=>x.id===tog.dataset.toggleMember);if(!m||!isAdmin()||m.id===state.meId)return;if(!confirm(`${m.name}さんを${m.active===false?'復帰':'一覧から外し'}ますか？`))return;return waitBusy(async()=>{await putMember({...m,active:m.active===false});message('メンバー情報を更新しました')})}
+ });
+ $('exportLogs').addEventListener('click',()=>exportFile('logs'));$('exportDeals').addEventListener('click',()=>exportFile('deals'));$('exportGoals').addEventListener('click',()=>exportFile('targets'));
+ $('exportJSON').addEventListener('click',()=>dl(`YouthVision_backup_${today}.json`,JSON.stringify(state,null,2),'application/json;charset=utf-8'));
+ $('importJSON').addEventListener('change',async e=>{const f=e.target.files?.[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!Array.isArray(d.members)||!Array.isArray(d.logs)||!Array.isArray(d.deals)||!Array.isArray(d.targets))throw Error('ファイル形式が正しくありません');if(!confirm('今あるこの端末の試用データを置き換えて復元しますか？'))return;state={members:d.members,logs:d.logs,deals:d.deals,targets:d.targets,meId:d.meId||d.members[0]?.id};memo();renderAll();message('バックアップを復元しました')}catch(err){message(err.message||'復元できませんでした',true)}finally{e.target.value=''}});
+ $('logout').addEventListener('click',async()=>{if(auth)await firebase.signOut(auth)});$('switchUser').addEventListener('click',async()=>{if(auth)await firebase.signOut(auth);$('loginEmail').value='';$('loginPassword').value=''});
+ $('loginForm').addEventListener('submit',async e=>{e.preventDefault();$('loginError').textContent='';$('loginButton').disabled=true;try{await firebase.signInWithEmailAndPassword(auth,$('loginEmail').value.trim(),$('loginPassword').value)}catch(err){$('loginError').textContent='ログインに失敗しました。メールアドレスとパスワードをご確認ください。'}finally{$('loginButton').disabled=false}});
+ $('ownerSignup').hidden=!OWNER_SETUP||!!INVITE_CODE;
+ $('inviteSignup').hidden=!INVITE_CODE; $('inviteNameBox').hidden=!INVITE_CODE;
+ $('ownerSignup').addEventListener('click',async()=>{if(!firebase||!auth)return;
+  const email=$('loginEmail').value.trim().toLowerCase(),password=$('loginPassword').value;
+  if(!$('loginEmail').validity.valid)return $('loginError').textContent='管理者用メールアドレスを入力してください。';
+  if(password.length<12)return $('loginError').textContent='パスワードは12文字以上にしてください。';
+  $('ownerSignup').disabled=true;$('loginError').textContent='アカウントを作成しています…';
+  try{const cred=await firebase.createUserWithEmailAndPassword(auth,email,password);await firebase.sendEmailVerification(cred.user);$('loginError').textContent='認証メールを送信しました。メール内のリンクを開いてから「メール認証後に再確認」を押してください。';$('retryActivation').hidden=false;}
+  catch(err){$('loginError').textContent='登録できませんでした。すでに登録済みなら「ログイン」を押してください。('+String(err.code||'設定をご確認ください')+')'}
+  finally{$('ownerSignup').disabled=false}
+ });
+ $('inviteSignup').addEventListener('click',async()=>{
+  if(!firebase||!auth)return;
+  const name=$('inviteName').value.trim(),email=$('loginEmail').value.trim().toLowerCase(),password=$('loginPassword').value;
+  if(!name||name.length>50)return $('loginError').textContent='お名前を入力してください。';
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return $('loginError').textContent='メールアドレスを確認してください。';
+  if(password.length<12)return $('loginError').textContent='パスワードは12文字以上にしてください。';
+  $('inviteSignup').disabled=true;$('loginError').textContent='招待登録を確認しています…';
+  try{
+    const cred=await firebase.createUserWithEmailAndPassword(auth,email,password);
+    try{sessionStorage.setItem('yv-invite-name',name)}catch{};
+    await firebase.sendEmailVerification(cred.user);
+    $('loginError').textContent='メールを送信しました。メールに届くリンクで認証してから、「メール認証後に再確認」を押してください。';
+    $('retryActivation').hidden=false;
+  }catch(err){$('loginError').textContent='初回登録に失敗しました。すでに登録した方はログインしてください。('+String(err.code||'登録エラー')+')'}
+  finally{$('inviteSignup').disabled=false}
+ });
+ $('resetPassword').addEventListener('click',async()=>{const email=$('loginEmail').value.trim();if(!email.includes('@'))return $('loginError').textContent='先にメールアドレスを入力してください。';try{await firebase.sendPasswordResetEmail(auth,email);$('loginError').textContent='登録済みのメールアドレスであれば再設定メールが届きます。'}catch(err){$('loginError').textContent='メールを送信できませんでした。設定を確認してください。'}});
+ $('retryActivation').addEventListener('click',async()=>{const user=auth?.currentUser;if(!user)return $('loginError').textContent='メールとパスワードでログインしてください。';await retryUserAuth(user)});
+
+}
+function initMonths(){for(const id of ['myMonth','historyMonth','teamMonth','goalMonth'])$(id).value=monthNow;$('logDate').value=today;$('dealDate').value=today}
+async function initFirebase(){
+ setMode('接続中…');$('loginGate').hidden=false;
+ try{
+ const [app,authMod,fs]=await Promise.all([
+ import('https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js'),
+ import('https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js'),
+ import('https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js')]);
+ firebase={...app,...authMod,...fs};db=fs.getFirestore(app.initializeApp(FBCONFIG));auth=authMod.getAuth();
+ let authCheck=0;
+ const checkSignedIn=async user=>{
+  const check=++authCheck;
+  unsub.forEach(f=>f());unsub=[];
+  if(!user){state={members:[],logs:[],deals:[],targets:[],meId:''};dirty={};invitationRecords=[];clearDeal();fillLog(today,false);renderAll();$('loginPassword').value='';$('loginGate').hidden=false;$('loginError').textContent='';$('retryActivation').hidden=true;setMode('ログイン待ち');return}
+  try{
+   let profile=await fs.getDoc(fs.doc(db,'users',user.uid));
+   if(!profile.exists()&&OWNER_SETUP&&!INVITE_CODE){
+     await firebase.reload(user);await firebase.getIdToken(user,true);
+     if(check!==authCheck||auth.currentUser?.uid!==user.uid)return;
+     if(!user.emailVerified){$('loginGate').hidden=false;$('retryActivation').hidden=false;$('loginError').textContent='代表用メールアドレスの認証がまだ完了していません。認証メール内のリンクを開き、「メール認証後に再確認」を押してください。';setMode('メール認証待ち');return}
+     await fs.setDoc(fs.doc(db,'users',user.uid),{name:'代表',email:user.email,role:'admin',active:true,createdAt:Date.now()});
+     profile=await fs.getDoc(fs.doc(db,'users',user.uid));
+   }
+   if(!profile.exists()&&INVITE_CODE){
+     await firebase.reload(user);await firebase.getIdToken(user,true);
+     if(check!==authCheck||auth.currentUser?.uid!==user.uid)return;
+     if(!user.emailVerified){$('loginGate').hidden=false;$('retryActivation').hidden=false;$('loginError').textContent='参加するにはメール認証が必要です。届いたリンクを開いてから「メール認証後に再確認」を押してください。';setMode('メール認証待ち');return}
+     let name=$('inviteName').value.trim();
+     if(!name){try{name=sessionStorage.getItem('yv-invite-name')||''}catch{}}
+     if(!name){$('loginGate').hidden=false;$('retryActivation').hidden=false;$('loginError').textContent='お名前を入力して「メール認証後に再確認」を押してください。';setMode('名前入力待ち');return}
+     await fs.setDoc(fs.doc(db,'users',user.uid),{name,email:user.email,role:'member',active:true,createdAt:Date.now(),inviteCode:INVITE_CODE});
+     profile=await fs.getDoc(fs.doc(db,'users',user.uid));
+     try{sessionStorage.removeItem('yv-invite-name')}catch{}
+   }
+   if(check!==authCheck||auth.currentUser?.uid!==user.uid)return;
+   if(!profile.exists()||profile.data().active!==true){$('loginGate').hidden=false;$('retryActivation').hidden=true;$('loginError').textContent='利用権限がありません。管理者にアカウントの登録を依頼してください。';setMode('権限なし','bad');return}
+   state={members:[{...profile.data(),id:user.uid}],logs:[],deals:[],targets:[],meId:user.uid};tab('input');$('loginPassword').value='';$('loginGate').hidden=true;setMode('同期中…');
+   let receivedLogs=false;
+   logEdited=false;
+   const onData=(col,prop)=>fs.onSnapshot(fs.collection(db,col),snapshot=>{const firstLogs=prop==='logs'&&!receivedLogs;
+    state[prop]=snapshot.docs.map(d=>({...d.data(),id:d.id}));
+    if(firstLogs){receivedLogs=true;if(!logEdited)fillLog($('logDate').value,false)}if(prop==='members'&&!state.members.some(m=>m.id===state.meId&&m.active===true)){firebase.signOut(auth);return}renderAll();setMode('共有・同期中','ok')},err=>{console.error(err);setMode('同期失敗','bad');message('共有データの読み込みに失敗しました。権限設定を確認してください。',true);if(prop==='members'&&err.code==='permission-denied')firebase.signOut(auth)});
+   unsub.push(onData('users','members'),onData('logs','logs'),onData('deals','deals'),onData('targets','targets'));
+   invitationRecords=[];
+   if(profile.data().role==='admin')unsub.push(fs.onSnapshot(fs.collection(db,'invitations'),snapshot=>{invitationRecords=snapshot.docs.map(d=>({...d.data(),id:d.id}));renderInvites()},err=>{console.error('招待URL読込失敗',err)}));
+   renderAll();
+  }catch(err){if(check!==authCheck)return;console.error(err);$('loginGate').hidden=false;$('loginError').textContent='接続できません。管理者登録・Firestoreの設定内容をご確認ください。('+String(err.code||'設定エラー')+')';setMode('接続失敗','bad')}
+ };
+ retryUserAuth=checkSignedIn;
+ authMod.onAuthStateChanged(auth,checkSignedIn);
+ }catch(err){console.error(err);$('loginGate').hidden=false;$('loginError').textContent='Firebaseの読み込みに失敗しました。接続と設定を確認してください。';setMode('接続失敗','bad')}
+}
+function init(){initMonths();listeners();if(CLOUD){state={members:[],logs:[],deals:[],targets:[],meId:''};renderAll();initFirebase()}else{try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&Array.isArray(d.members)&&Array.isArray(d.logs)&&Array.isArray(d.deals)&&Array.isArray(d.targets))state=d}catch(err){console.warn(err)}if(!liveMembers().some(m=>m.id===state.meId))state.meId=liveMembers()[0]?.id||'local-admin';setMode('この端末のみ');renderAll();tab((()=>{try{return localStorage.getItem('yv-log-tab')}catch(err){return 'my'}})()||'my')}}
+init();
+})();
+</script>
+</body>
+</html>
