@@ -161,7 +161,7 @@ window.YV_FIREBASE_CONFIG = {"apiKey":"AIzaSyCmqf25mbg2VhaToOqga7S1IizQb4MjuRg",
     <div class="panel"><h3>メンバー一覧 <span class="subtle" id="memberCount"></span></h3><p class="note">メンバーを外しても過去の実績は削除しません。共有モードでは管理者だけが追加・編集できます。</p><div id="memberList" style="margin-top:11px"></div></div>
   </section>
   <section data-sec="backup" hidden>
-    <div class="panel"><h2>データ出力・バックアップ</h2><p class="note">CSVはExcelなどで閲覧できます。UTF-8（BOM付き）。この端末のみの試用モードではJSONファイルに全データを保存し、復元できます。</p><div class="row" style="margin-top:15px"><button class="btn" id="exportLogs">日報CSV</button><button class="btn ghost" id="exportDeals">過去の商談CSV</button><button class="btn ghost" id="exportGoals">目標CSV</button></div></div>
+    <div class="panel"><h2>データ出力・バックアップ</h2><p class="note">CSVはExcelなどで閲覧できます。UTF-8（BOM付き）。この端末のみの試用モードではJSONファイルに全データを保存し、復元できます。</p><div class="row" style="margin-top:15px"><button class="btn" id="exportLogs" hidden>日報CSV</button><button class="btn ghost" id="exportDeals">過去の商談CSV</button><button class="btn ghost" id="exportGoals">目標CSV</button></div></div>
     <div class="panel localOnly"><h3>試用データの保管・復元</h3><div class="row"><button id="exportJSON" class="btn ghost">JSONバックアップを保存</button><label class="btn ghost" style="cursor:pointer">JSONから復元<input type="file" id="importJSON" accept="application/json,.json" hidden></label></div><p class="note" style="margin-top:8px">復元すると、この端末の既存の試用データは置き換わります。</p></div>
     <div class="panel"><h3>運用上の注意</h3><p class="note">氏名・住所・電話番号などの顧客個人情報は、ここには登録しない運用を推奨します。共有モードで実運用する際は、担当者ごとのアカウントとFirestoreのセキュリティルールを必ず設定してください。</p></div>
   </section>
@@ -309,12 +309,14 @@ function canAnalyze(){
 function resetAnalysis(){
  analysisUid='';
  $('analysisTab').hidden=true;
+ $('exportLogs').hidden=true;
  if(activeTab==='analysis')tab('my');
  for(const id of ['analysisMember','analysisKpi','analysisRates','analysisTrend','analysisHistory','analysisCompare'])$(id).replaceChildren();
  delete $('analysisMember').dataset.options;
 }
 function renderAnalysis(){
  $('analysisTab').hidden=!canAnalyze();
+ $('exportLogs').hidden=!canAnalyze();
  if(!canAnalyze()){resetAnalysis();return}
  if(activeTab!=='analysis')return;
  const ym=monthInput('analysisMonth'), byMember=new Map();
@@ -601,8 +603,24 @@ async function putTarget(ownerId,month,fields){
 }
 const dl=(name,content,mime)=>{const blob=new Blob([content],{type:mime}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000)};
 function csv(rows,fields){const quote=v=>'"'+String(v??'').replaceAll('"','""')+'"';return '\ufeff'+[fields.map(f=>quote(f[0])).join(','),...rows.map(row=>fields.map(f=>quote(row[f[1]])).join(','))].join('\r\n')}
-function exportFile(kind){const n=id=>state.members.find(x=>x.id===id)?.name||id;let rows=[],fields=[];
-  if(kind==='logs'){rows=state.logs.map(l=>({...l,name:n(l.ownerId)})).sort((a,b)=>a.date.localeCompare(b.date));fields=[['日付','date'],['担当者','name'],...mDef.map(m=>[m.label+(m.key==='hours'?'（時間）':''),m.key])]}
+async function exportFile(kind){
+ let exportLogs=[];
+ if(kind==='logs'){
+  if(!canAnalyze())return message('日報CSVを出力できるのは代表だけです。',true);
+  const uid=analysisUid;
+  try{
+   await firebase.getDocFromServer(firebase.doc(db,'representativeAccess','analysis'));
+   if(uid!==analysisUid||!canAnalyze())return;
+   const snapshot=await firebase.getDocsFromServer(firebase.collection(db,'logs'));
+   if(uid!==analysisUid||!canAnalyze())return;
+   exportLogs=snapshot.docs.map(d=>d.data());
+  }catch(err){
+   if(err.code==='permission-denied')resetAnalysis();
+   return message('日報CSVを出力できませんでした。ログイン状態と接続を確認してください。',true);
+  }
+ }
+ const n=id=>state.members.find(x=>x.id===id)?.name||id;let rows=[],fields=[];
+  if(kind==='logs'){rows=exportLogs.map(l=>({...l,name:n(l.ownerId)})).sort((a,b)=>a.date.localeCompare(b.date));fields=[['日付','date'],['担当者','name'],...mDef.map(m=>[m.label+(m.key==='hours'?'（時間）':''),m.key])]}
  if(kind==='deals'){rows=state.deals.map(x=>({...x,name:n(x.ownerId)})).sort((a,b)=>a.date.localeCompare(b.date));fields=[['日付','date'],['担当者','name'],['案件コード','ref'],['商材','product'],['状況','status'],['備考','note']]}
  if(kind==='targets'){rows=state.targets.map(x=>({...x,name:n(x.ownerId)})).sort((a,b)=>a.month.localeCompare(b.month));fields=[['対象月','month'],['担当者','name'],...mDef.map(m=>[m.label,m.key])]}
  dl(`YouthVision_${kind}_${today}.csv`,csv(rows,fields),'text/csv;charset=utf-8');message('CSVを保存しました');}
