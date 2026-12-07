@@ -59,6 +59,7 @@ window.YV_FIREBASE_CONFIG = {"apiKey":"AIzaSyCmqf25mbg2VhaToOqga7S1IizQb4MjuRg",
   <button data-tab="my" aria-selected="true">マイ成績</button>
   <button data-tab="input" aria-selected="false">日報入力</button>
   <button data-tab="team" aria-selected="false">支店全体</button>
+  <button id="analysisTab" data-tab="analysis" aria-selected="false" hidden>個人分析</button>
   <button data-tab="shift" aria-selected="false">シフト</button>
   <button data-tab="target" aria-selected="false">目標設定</button>
   <button data-tab="member" aria-selected="false">メンバー</button>
@@ -96,6 +97,17 @@ window.YV_FIREBASE_CONFIG = {"apiKey":"AIzaSyCmqf25mbg2VhaToOqga7S1IizQb4MjuRg",
     <div class="panel"><h3>契約の推移</h3><div class="row"><label class="field">表示 <select id="trendMode"><option value="week">週別</option><option value="day">日別</option></select></label></div><ol id="trendChart" class="chart" aria-label="契約数の推移"></ol><div class="scroll"><table class="tbl" id="weekTable"></table></div></div>
     <div class="panel"><h3>メンバー別ランキング</h3><div class="row"><label class="field">並べ替え <select id="teamSort"></select></label></div><div class="scroll"><table class="tbl" id="teamTable"></table></div></div>
     <details class="panel"><summary>チーム別集計</summary><div class="scroll"><table class="tbl" id="groupTable"></table></div></details>
+  </section>
+  <section data-sec="analysis" hidden>
+    <div class="panel"><h2>個人分析</h2><div class="row range-controls">
+      <label class="field">対象月<input type="month" id="analysisMonth"></label>
+      <label class="field">メンバー<select id="analysisMember"></select></label>
+    </div></div>
+    <div class="panel"><h3>営業KPIと目標達成率</h3><div class="tiles" id="analysisKpi"></div></div>
+    <div class="panel"><h3>歩留まりと稼働効率</h3><div class="tiles" id="analysisRates"></div></div>
+    <div class="panel"><h3>契約の推移</h3><ol class="chart" id="analysisTrend" aria-label="月内の週別契約数"></ol></div>
+    <div class="panel"><h3>日報履歴</h3><div class="scroll"><table class="tbl" id="analysisHistory"></table></div></div>
+    <div class="panel"><h3>メンバー比較</h3><div class="scroll"><table class="tbl" id="analysisCompare"></table></div></div>
   </section>
   <section data-sec="shift" hidden>
     <div class="panel">
@@ -288,6 +300,44 @@ function renderMy(){
  const plan=memberPlan(goal,logs,ym);
  renderPlan('myPlan',cur,plan.planned,plan.remaining,metricRatio(logs,'contracts','hours'));
  renderRates('myRates',logs);
+}
+let analysisUid='';
+function canAnalyze(){
+ return CLOUD && analysisUid!=='' && auth?.currentUser?.uid===analysisUid &&
+  state.meId===analysisUid && myMember()?.active===true;
+}
+function resetAnalysis(){
+ analysisUid='';
+ $('analysisTab').hidden=true;
+ if(activeTab==='analysis')tab('my');
+ for(const id of ['analysisMember','analysisKpi','analysisRates','analysisTrend','analysisHistory','analysisCompare'])$(id).replaceChildren();
+ delete $('analysisMember').dataset.options;
+}
+function renderAnalysis(){
+ $('analysisTab').hidden=!canAnalyze();
+ if(!canAnalyze()){resetAnalysis();return}
+ if(activeTab!=='analysis')return;
+ const ym=monthInput('analysisMonth'), byMember=new Map();
+ for(const log of state.logs){
+  if(!log.date?.startsWith(ym+'-'))continue;
+  if(!byMember.has(log.ownerId))byMember.set(log.ownerId,[]);
+  byMember.get(log.ownerId).push(log);
+ }
+ const members=state.members.filter(m=>m.active!==false||byMember.has(m.id)||state.targets.some(t=>t.ownerId===m.id&&t.month===ym));
+ selectOptions('analysisMember',members.map(m=>[m.id,m.name]),state.meId);
+ const uid=$('analysisMember').value,logs=byMember.get(uid)||[],total=sumMetrics(logs),goal=goalFor(uid,ym);
+ $('analysisKpi').innerHTML=mDef.map(m=>singleTile(m,total[m.key],metricValue(m.key,goal[m.key]),progress(ym))).join('');
+ renderRates('analysisRates',logs);
+ const weeks=Array.from({length:Math.ceil(daysInMonth(ym)/7)},(_,i)=>logs.filter(l=>Math.floor((Number(l.date.slice(-2))-1)/7)===i));
+ const counts=weeks.map(w=>sumMetrics(w).contracts), peak=Math.max(1,...counts);
+ $('analysisTrend').innerHTML=weeks.map((w,i)=>`<li><span>${i*7+1}〜${Math.min(i*7+7,daysInMonth(ym))}日</span><span class="chart-bar"><span style="width:${100*counts[i]/peak}%"></span></span><b>${w.length?fmt(counts[i])+'件':'—'}</b></li>`).join('');
+ $('analysisHistory').innerHTML='<thead><tr><th>日付</th>'+metricHeaders()+'</tr></thead><tbody>'+
+  (logs.length?[...logs].sort((a,b)=>b.date.localeCompare(a.date)).map(l=>`<tr><td>${safe(l.date)}</td>${metricCells(l,null,true)}</tr>`).join(''):'<tr><td colspan="7" class="empty">この月の日報はありません</td></tr>')+'</tbody>';
+ $('analysisCompare').innerHTML='<thead><tr><th>メンバー</th><th>日報数</th>'+metricHeaders()+'<th>契約達成率</th><th>契約／時間</th></tr></thead><tbody>'+
+  members.map(m=>{
+   const rows=byMember.get(m.id)||[],sum=sumMetrics(rows);
+   return `<tr><th>${safe(m.name)}</th><td>${rows.length}</td>${metricCells(sum)}<td>${rateCell(sum.contracts,metricValue('contracts',goalFor(m.id,ym).contracts),progress(ym))}</td><td>${fmt(metricRatio(rows,'contracts','hours'))}</td></tr>`;
+  }).join('')+'</tbody>';
 }
 function renderInput(){
  const ym=monthInput('historyMonth');
@@ -499,8 +549,8 @@ function renderMembers(){const admin=isAdmin();$('manualMemberPanel').hidden=!ad
  $('memberList').innerHTML=state.members.map(m=>`<div class="member"><input type="text" aria-label="名前" data-name-id="${safe(m.id)}" value="${safe(m.name)}" ${admin?'':'disabled'}><span class="minor">${m.role==='admin'?'管理者':admin&&m.email?safe(m.email):'メンバー'} ${m.active===false?'・無効':''}</span><span class="actions">${admin?`<button class="btn ghost sm" data-rename="${safe(m.id)}">保存</button>${CLOUD&&m.email?`<button class="btn ghost sm" data-reset-member="${safe(m.id)}">再設定メール</button>`:''}<button class="btn ${m.active===false?'ghost':'warn'} sm" data-toggle-member="${safe(m.id)}" ${m.id===state.meId?'disabled title="自分自身は無効化できません"':''}>${m.active===false?'復帰':'外す'}</button>`:''}</span>${admin?`<div class="profile-fields"><label class="field">チーム<input data-team maxlength="35" value="${safe(m.team||'')}" placeholder="例：大阪A"></label><label class="field">役職<input data-job maxlength="25" value="${safe(m.job||'')}" placeholder="例：リーダー"></label></div>`:`<span class="minor">${safe([m.team,m.job].filter(Boolean).join(' ／ '))}</span>`}</div>`).join('');
 }
 function renderUser(){const member=myMember();$('who').hidden=CLOUD;$('cloudWho').hidden=!CLOUD;$('cloudWho').textContent=member?.name||'未登録';if(!CLOUD){const list=liveMembers();$('who').innerHTML=list.map(m=>`<option value="${safe(m.id)}">${safe(m.name)}</option>`).join('');$('who').value=state.meId;}$('localWarn').hidden=CLOUD;document.querySelectorAll('.localOnly').forEach(x=>x.hidden=CLOUD);$('logout').hidden=!CLOUD;}
-function renderAll(){if(!CLOUD&&!myMember()&&liveMembers().length){state.meId=liveMembers()[0].id;memo();}renderUser();renderMy();renderInput();renderTeam();renderShifts();renderGoals();renderMembers();}
-function tab(which){activeTab=which;document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===which)));document.querySelectorAll('[data-sec]').forEach(s=>s.hidden=s.dataset.sec!==which);if(!CLOUD){try{localStorage.setItem('yv-log-tab',which)}catch(err){}}}
+function renderAll(){if(!CLOUD&&!myMember()&&liveMembers().length){state.meId=liveMembers()[0].id;memo();}renderUser();renderMy();renderInput();renderTeam();renderShifts();renderGoals();renderMembers();renderAnalysis();}
+function tab(which){if(which==='analysis'&&!canAnalyze())which='my';activeTab=which;if(which==='analysis')renderAnalysis();document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===which)));document.querySelectorAll('[data-sec]').forEach(s=>s.hidden=s.dataset.sec!==which);if(!CLOUD){try{localStorage.setItem('yv-log-tab',which)}catch(err){}}}
 function setMode(t,cl=''){const e=$('mode');e.textContent=t;e.className='pill'+(cl?' '+cl:'');}
 async function waitBusy(fn){if(busy)return;busy=true;try{await fn();renderAll()}catch(e){console.error(e);message(e?.message||'操作に失敗しました',true)}finally{busy=false}}
 async function putLog(log){
@@ -558,6 +608,7 @@ function exportFile(kind){const n=id=>state.members.find(x=>x.id===id)?.name||id
  dl(`YouthVision_${kind}_${today}.csv`,csv(rows,fields),'text/csv;charset=utf-8');message('CSVを保存しました');}
 function listeners(){
  initShiftListeners();
+ for(const id of ['analysisMonth','analysisMember'])$(id).addEventListener('change',renderAnalysis);
  document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>tab(b.dataset.tab)));
  $('who').addEventListener('change',()=>{state.meId=$('who').value;memo();fillLog($('logDate').value,false);renderAll()});
  ['myMonth','historyMonth'].forEach(id=>$(id).addEventListener('change',renderAll));
@@ -685,7 +736,7 @@ function listeners(){
  $('retryActivation').addEventListener('click',async()=>{const user=auth?.currentUser;if(!user)return $('loginError').textContent='メールとパスワードでログインしてください。';await retryUserAuth(user)});
 
 }
-function initMonths(){for(const id of ['myMonth','historyMonth','teamMonth','goalMonth','shiftMonth'])$(id).value=monthNow;$('logDate').value=today;$('shiftDate').value=today}
+function initMonths(){for(const id of ['analysisMonth','myMonth','historyMonth','teamMonth','goalMonth','shiftMonth'])$(id).value=monthNow;$('logDate').value=today;$('shiftDate').value=today}
 async function initFirebase(){
  setMode('接続中…');$('loginGate').hidden=false;
  try{
@@ -697,6 +748,7 @@ async function initFirebase(){
  let authCheck=0;
  const checkSignedIn=async user=>{
   const check=++authCheck;
+  resetAnalysis();
   unsub.forEach(f=>f());unsub=[];
   if(!user){state={members:[],logs:[],deals:[],targets:[],meId:''};dirty={};planDirty={};invitationRecords=[];fillLog(today,false);renderAll();$('loginPassword').value='';$('loginGate').hidden=false;$('loginError').textContent='';$('retryActivation').hidden=true;setMode('ログイン待ち');return}
   try{
@@ -722,6 +774,11 @@ async function initFirebase(){
    if(check!==authCheck||auth.currentUser?.uid!==user.uid)return;
    if(!profile.exists()||profile.data().active!==true){$('loginGate').hidden=false;$('retryActivation').hidden=true;$('loginError').textContent='利用権限がありません。管理者にアカウントの登録を依頼してください。';setMode('権限なし','bad');return}
    state={members:[{...profile.data(),id:user.uid}],logs:[],deals:[],targets:[],meId:user.uid};tab('input');$('loginPassword').value='';$('loginGate').hidden=true;setMode('同期中…');
+   // Firestore authorizes this server read even when the marker document is absent.
+   fs.getDocFromServer(fs.doc(db,'representativeAccess','analysis')).then(()=>{
+    if(check!==authCheck||auth.currentUser?.uid!==user.uid)return;
+    analysisUid=user.uid;renderAnalysis();
+   }).catch(err=>{if(err.code!=='permission-denied'&&check===authCheck)message('個人分析の権限を確認できませんでした。再ログインしてください。',true)});
    let receivedLogs=false;
    logEdited=false;
    const onData=(col,prop)=>fs.onSnapshot(fs.collection(db,col),snapshot=>{const firstLogs=prop==='logs'&&!receivedLogs;
