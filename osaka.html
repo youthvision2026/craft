@@ -42,6 +42,7 @@ input[type=time]{width:100%;min-width:0;min-height:42px;padding:8px;border:1px s
 .shift-person{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 7px;background:var(--accent-soft);color:#163d83;border:0;border-radius:7px;padding:4px 7px;font-size:12px;text-align:left}
 button.shift-person{min-height:33px}
 @media(max-width:420px){.shift-day{grid-template-columns:67px minmax(0,1fr) auto}.shift-date,.shift-add{font-size:12px}.shift-add{padding:5px 8px}}
+#meetingSection .range-controls{align-items:end}#meetingSection .range-controls .field{min-width:155px}#meetingSection .note{font-size:13px}#meetingSection .tiles{margin-top:10px}.meet-card{margin:12px 0;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}.meet-card>summary{display:flex;align-items:center;gap:9px;padding:12px;background:#f4f7ff;color:var(--accent);font-weight:750;cursor:pointer}.meet-card>summary::after{content:'＋';margin-left:auto}.meet-card[open]>summary::after{content:'－'}.meet-fields{padding:13px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.meet-fields .field{font-size:14px;color:var(--ink)}.meet-fields textarea{min-height:64px;display:block;font-weight:400}.meet-fields input,.meet-fields select,.meet-fields textarea{font-size:16px}.meet-kpi,.meet-review{grid-column:1/-1}.meet-num{display:grid;grid-template-columns:minmax(110px,1fr) minmax(85px,.75fr) minmax(100px,1fr);gap:8px;align-items:end}.meet-num label{font-size:12px;color:var(--muted)}.meet-actual{display:block;background:var(--accent-soft);color:var(--accent);border-radius:7px;padding:8px;font-size:13px;min-height:38px}.meeting-save{margin-top:12px}#meetingPrevious article{border-left:3px solid var(--accent);padding:5px 10px;margin:10px 0}#meetingPrevious p{margin:3px 0;white-space:pre-wrap;overflow-wrap:anywhere}#meetingSim{margin:16px 0 3px}.meet-ksf{margin:13px 0}.meet-ksf textarea{margin-top:4px}.meet-facts{font-variant-numeric:tabular-nums}#meetingKpis{min-width:410px}#meetingSimOutput{font-weight:700;color:var(--accent)}@media(max-width:620px){.meet-fields{grid-template-columns:1fr;padding:11px}.meet-num{grid-template-columns:1.15fr 1fr}.meet-actual{grid-column:1/-1}#meetingSection .range-controls .field{min-width:140px;flex:1}#meetingSection input,#meetingSection select{font-size:16px}#meetingSection .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -60,6 +61,7 @@ window.YV_FIREBASE_CONFIG = {"apiKey":"AIzaSyCmqf25mbg2VhaToOqga7S1IizQb4MjuRg",
   <button data-tab="input" aria-selected="false">日報入力</button>
   <button data-tab="team" aria-selected="false">支店全体</button>
   <button id="analysisTab" data-tab="analysis" aria-selected="false" hidden>個人分析</button>
+  <button id="meetingTab" data-tab="meeting" aria-selected="false" hidden>週次会議</button>
   <button data-tab="shift" aria-selected="false">シフト</button>
   <button data-tab="target" aria-selected="false">目標設定</button>
   <button data-tab="member" aria-selected="false">メンバー</button>
@@ -108,6 +110,22 @@ window.YV_FIREBASE_CONFIG = {"apiKey":"AIzaSyCmqf25mbg2VhaToOqga7S1IizQb4MjuRg",
     <div class="panel"><h3>契約の推移</h3><ol class="chart" id="analysisTrend" aria-label="月内の週別契約数"></ol></div>
     <div class="panel"><h3>日報履歴</h3><div class="scroll"><table class="tbl" id="analysisHistory"></table></div></div>
     <div class="panel"><h3>メンバー比較</h3><div class="scroll"><table class="tbl" id="analysisCompare"></table></div></div>
+  </section>
+  <section data-sec="meeting" id="meetingSection" hidden>
+    <div class="panel"><h2>週次会議</h2>
+      <div class="row range-controls"><label class="field">対象メンバー<select id="meetingOwner"></select></label>
+      <label class="field">会議で振り返る週<input type="date" id="meetingDate" required></label>
+      <button type="button" class="btn ghost sm" id="meetingPrev">前週</button><button type="button" class="btn ghost sm" id="meetingNext">翌週</button></div>
+      <p class="note" id="meetingRange"></p>
+    </div>
+    <div class="panel"><h3>今週の営業実績</h3><div class="tiles" id="meetingTiles"></div></div>
+    <div class="panel"><h3>前週に決めたプランの結果</h3><div id="meetingPrevious"></div></div>
+    <div class="panel"><h2>翌週のプラン</h2><p class="note" id="meetingNextRange"></p>
+      <form id="meetingForm"><div id="meetingEditor"></div><div class="row meeting-save"><button class="btn" id="meetingSave" type="submit" disabled>会議内容を保存</button>
+      <span class="note" id="meetingStatus" role="status"></span><button type="button" class="btn ghost sm" id="meetingRetry" hidden>最新の記録を読み込む</button></div></form></div>
+    <details class="panel"><summary>週別KPIと歩留まり</summary><div class="scroll"><table id="meetingKpis" class="tbl"></table></div><p class="note">率は分子と分母の両方が記録された日報を合算。日報や分母がない場合は「—」を表示します。</p></details>
+    <details class="panel"><summary>月間目標と着地シミュレーション</summary><p class="note" id="meetingMonthLabel"></p><div class="tiles" id="meetingMonthTiles"></div>
+      <form id="meetingSim"><h3>条件を変えて試算</h3><div class="fields" id="meetingSimFields"></div><div class="row meeting-save"><button class="btn ghost sm" type="button" id="meetingSimReset">日報・シフトの値に戻す</button><output id="meetingSimOutput"></output></div></form></details>
   </section>
   <section data-sec="shift" hidden>
     <div class="panel">
@@ -341,6 +359,187 @@ function renderAnalysis(){
    return `<tr><th>${safe(m.name)}</th><td>${rows.length}</td>${metricCells(sum)}<td>${rateCell(sum.contracts,metricValue('contracts',goalFor(m.id,ym).contracts),progress(ym))}</td><td>${fmt(metricRatio(rows,'contracts','hours'))}</td></tr>`;
   }).join('')+'</tbody>';
 }
+// Weekly meetings use the same daily records, monthly targets and shifts as the existing dashboard.
+const meetings=(()=>{
+ const specs=[
+  ['hours','稼働時間','時間'],['knocks','叩き','件'],['responses','応答','件'],['faces','対面','件'],['presentations','プレゼン','件'],['contracts','契約','件'],
+  ['responseRate','応答率','%','responses','knocks'],['faceRate','対面率','%','faces','responses'],
+  ['presentationRate','プレ率','%','presentations','faces'],['contractRate','受注率','%','contracts','presentations'],
+  ['knocksPerHour','叩き／時間','件/h','knocks','hours'],['contractsPerHour','時割（契約／時間）','件/h','contracts','hours']
+ ];
+ const byKey=Object.fromEntries(specs.map(s=>[s[0],s]));
+ const scopeBranch=BRANCH;
+ const labels=[['problem','問題点','実績のどこに差が出たか'],['cause','要因','なぜその差が出たか'],['challenge','課題点','次に改善すること'],['action','施策','誰が、いつ、何をするか'],['kpi','KPI','数値目標・達成条件'],['reflection','振り返り','翌週の結果と、次に活かすこと']];
+ const blankPlan=()=>({problem:'',cause:'',challenge:'',action:'',kpi:'',reflection:'',metric:'',target:null});
+ const blank=()=>({version:0,plans:Array.from({length:3},blankPlan),success:'',factor:''});
+ const normalize=record=>({...blank(),...record,plans:[0,1,2].map(i=>({...blankPlan(),...record?.plans?.[i]}))});
+ const hasPlan=p=>labels.some(([k])=>p[k]?.trim())||p.metric||p.target!=null;
+ const drafts=new Map(), records=new Map(), errors=new Map(), requests=new Map();
+ let subscribed='';
+ let session=0, shown='', forceEditor=false, simSignature='', saving=false;
+ const changed=new Set(), simDirty=new Set();
+ function addDays(s,n){const d=new Date(s+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)}
+ function monday(s){return addDays(s,-((new Date(s+'T12:00:00Z').getUTCDay()+6)%7))}
+ function period(s){return dateText(s)+'〜'+dateText(addDays(s,6))}
+ const leadJobs=['リーダー','チームリーダー','マネージャー','マネジャー','M','EM'];
+ function access(){const me=myMember();return CLOUD?!!auth?.currentUser&&auth.currentUser.uid===state.meId&&me?.active===true:!!me}
+ function editable(owner){
+  if(!access())return false;
+  if((CLOUD?canAnalyze():isAdmin())||owner===state.meId)return true;
+  const me=myMember(),person=state.members.find(m=>m.id===owner);
+  return owner!==scopeBranch&&!!me.team&&leadJobs.includes(me.job)&&person?.team===me.team&&person.active!==false;
+ }
+ function owners(){
+  const members=state.members.filter(m=>editable(m.id)&&(m.active!==false||state.logs.some(l=>l.ownerId===m.id)));
+  return [...(editable(scopeBranch)?[[scopeBranch,'支店全体']]:[]),...members.map(m=>[m.id,m.name])];
+ }
+ function ctx(){
+  const raw=$('meetingDate').value||today,week=monday(raw),owner=$('meetingOwner').value;
+  return {owner,week,key:owner+'__'+week,prev:addDays(week,-7),next:addDays(week,7)};
+ }
+ function status(s){$('meetingStatus').textContent=s}
+ function docFor(owner,week){return firebase.doc(db,'weeklyMeetings',owner,'weeks',week)}
+ function detach(){
+  requests.forEach(stop=>stop());requests.clear();subscribed='';
+ }
+ function subscribe(owner,week){
+  const key=owner+'__'+week;
+  if(!CLOUD){records.set(key,normalize(state.meetings?.[key]));return}
+  const token=session;
+  const stop=firebase.onSnapshot(docFor(owner,week),{includeMetadataChanges:true},snap=>{
+   if(token!==session||!requests.has(key)||!editable(owner)||snap.metadata.fromCache||snap.metadata.hasPendingWrites)return;
+   const fresh=normalize(snap.exists()?snap.data():null),old=records.get(key);
+   if(changed.has(key)&&drafts.get(key)?.version!==fresh.version&&!saving){
+    errors.set(key,'別の画面で更新されています。入力を控えてから最新の記録を読み込んでください。');
+   }else errors.delete(key);
+   records.set(key,fresh);
+   if(old?.version!==fresh.version&&ctx().key===key&&!changed.has(key))forceEditor=true;
+   if(activeTab==='meeting')render();
+  },e=>{if(token!==session||!requests.has(key))return;records.delete(key);errors.set(key,e.code==='permission-denied'?'このメンバーの会議記録を開く権限がありません。':'会議記録を読み込めませんでした。接続を確認してください。');if(activeTab==='meeting')render()});
+  requests.set(key,stop);
+ }
+ function watch(c){
+  if(subscribed===c.key)return;
+  detach();subscribed=c.key;
+  subscribe(c.owner,c.week);subscribe(c.owner,c.prev);
+ }
+ function clean(){
+  session++;detach();drafts.clear();records.clear();errors.clear();changed.clear();simDirty.clear();shown='';simSignature='';saving=false;
+  for(const id of ['meetingEditor','meetingPrevious','meetingTiles','meetingKpis','meetingOwner','meetingMonthTiles','meetingSimFields','meetingSimOutput','meetingStatus'])$(id).replaceChildren();
+  delete $('meetingOwner').dataset.options;$('meetingTab').hidden=true;
+  if(activeTab==='meeting')tab('my');
+ }
+ function weekRows(logs,week){const end=addDays(week,7);return logs.filter(l=>l.date>=week&&l.date<end)}
+ function value(rows,s){
+  if(!s)return NaN;if(s[3])return metricRatio(rows,s[3],s[4])*(s[2]==='%'?100:1);
+  const recorded=rows.filter(l=>l[s[0]]!=null);return recorded.length?sumMetrics(recorded)[s[0]]:NaN;
+ }
+ const display=(v,u)=>Number.isFinite(v)?fmt(v)+(u==='%'?'%':' '+u):'—';
+ function measure(p,rows){
+  const s=byKey[p.metric];if(!s)return '対象指標を選ぶと日報実績を表示';
+  const v=value(rows,s),goal=p.target,delta=v-goal;
+  return '実績 '+display(v,s[2])+(goal==null?'':' ／ 目標 '+display(goal,s[2])+(Number.isFinite(v)?'（差 '+(delta>0?'+':'')+fmt(delta)+(s[2]==='%'?' pt':' '+s[2])+'）':''));
+ }
+ function previousArea(key,rows){
+  const rec=records.get(key),area=$('meetingPrevious');
+  if(!rec){area.textContent=errors.get(key)||'読み込み中…';return}
+  const list=rec.plans.filter(hasPlan);
+  area.innerHTML=(list.map(p=>'<article><b>'+safe(p.problem||p.kpi||'改善プラン')+'</b><p>'+safe(p.action)+'</p><p class="meet-facts">'+safe([p.kpi,p.metric?measure(p,rows):''].filter(Boolean).join(' ／ '))+'</p>'+(p.reflection?'<p>振り返り　'+safe(p.reflection)+'</p>':'')+'</article>').join('')||'<p class="note">前週の改善プランは未登録です。</p>')+(list.length?'<button type="button" class="btn ghost sm" data-meet-before>前週の振り返りを開く</button>':'');
+ }
+ function textarea(p,k,label,hint,i){
+  return '<label class="field '+(k==='reflection'?'meet-review':'')+'">'+label+'<textarea data-plan="'+i+'" data-field="'+k+'" maxlength="2000" placeholder="'+hint+'">'+safe(p[k])+'</textarea></label>';
+ }
+ function editor(record,write){
+  const options=specs.map(s=>'<option value="'+s[0]+'">'+s[1]+'（'+s[2]+'）</option>').join('');
+  $('meetingEditor').innerHTML='<fieldset style="border:0;margin:0;padding:0;min-width:0" '+(write?'':'disabled')+'>'+record.plans.map((p,i)=>'<details class="meet-card" '+(i===0?'open':'')+'><summary>プラン '+(i+1)+' <span class="note" data-title="'+i+'">'+safe(p.problem.slice(0,35))+'</span></summary><div class="meet-fields">'+labels.slice(0,4).map(([k,l,h])=>textarea(p,k,l,h,i)).join('')+'<div class="meet-kpi">'+textarea(p,'kpi','KPI','何を、どこまで達成するか',i)+'<div class="meet-num"><label>日報と照合する指標<select data-plan="'+i+'" data-field="metric"><option value="">指標を選択</option>'+options+'</select></label><label>翌週の目標値<input data-plan="'+i+'" data-field="target" type="number" step="any" min="0" max="1000000" inputmode="decimal" value="'+safe(p.target??'')+'"></label><output class="meet-actual" data-result="'+i+'"></output></div></div>'+textarea(p,'reflection','振り返り','施策を実行してどう変わったか',i)+'</div></details>').join('')+'<details class="meet-ksf"><summary>成果・成功要因（KSF）</summary><div class="meet-fields"><label class="field">成果<textarea maxlength="2000" data-record="success">'+safe(record.success)+'</textarea></label><label class="field">成功要因<textarea maxlength="2000" data-record="factor">'+safe(record.factor)+'</textarea></label></div></details></fieldset>';
+  record.plans.forEach((p,i)=>{$('meetingEditor').querySelector('[data-plan="'+i+'"][data-field="metric"]').value=p.metric});
+ }
+ function selectedLogs(owner){return state.logs.filter(l=>owner===scopeBranch||l.ownerId===owner)}
+ function renderMonth(owner,week,logs){
+  const last=addDays(week,6),ym=last.slice(0,7),monthLogs=logs.filter(l=>l.date?.startsWith(ym+'-'));
+  const goal=goalFor(owner,ym),people=owner===scopeBranch?state.members.filter(m=>m.active!==false||monthLogs.some(l=>l.ownerId===m.id)):[{id:owner}];
+  const goals=people.map(m=>goalFor(m.id,ym));
+  const target=goal.contracts??(goals.some(g=>g.contracts!=null)?sumMetrics(goals).contracts:null);
+  const plans=people.map(m=>memberPlan(goalFor(m.id,ym),monthLogs.filter(l=>l.ownerId===m.id),ym));
+  const hasSchedule=goals.some(g=>g.hours!=null||Object.keys(g.plannedDays||{}).length);
+  const remaining=ym<monthNow?0:hasSchedule?plans.reduce((n,p)=>n+p.remaining,0):NaN;
+  const contracts=value(monthLogs,byKey.contracts),pace=value(monthLogs,byKey.contractsPerHour),forecast=remaining===0?contracts:contracts+remaining*pace;
+  $('meetingMonthLabel').textContent=ym+' の日報・月間目標・稼働予定を集計（月は対象週の日曜日基準、数値は最新）。';
+  $('meetingMonthTiles').innerHTML=[tile('月間目標',target==null?'—':fmt(target),'件'),tile('月間契約',fmt(contracts),'件'),tile('残り予定',fmt(remaining),'時間'),tile('月末着地見込み',fmt(forecast),'件')].join('');
+  const ks=['remaining','knocksPerHour','responseRate','faceRate','presentationRate','contractRate'];
+  const defaultVals=[remaining,...ks.slice(1).map(k=>value(monthLogs,byKey[k]))];
+  const signature=owner+'|'+ym;
+  if(simSignature!==signature){simSignature=signature;simDirty.clear();$('meetingSimFields').innerHTML=ks.map((k,i)=>'<label class="field">'+(i?byKey[k][1]+'（'+byKey[k][2]+'）':'残り稼働時間')+'<input type="number" min="0" '+(i>1?'max="100"':'')+' step="any" inputmode="decimal" data-sim="'+k+'"></label>').join('')}
+  const inputs=Array.from($('meetingSimFields').querySelectorAll('input'));inputs.forEach((el,i)=>{if(!simDirty.has(el.dataset.sim)&&document.activeElement!==el)el.value=Number.isFinite(defaultVals[i])?String(Number(defaultVals[i].toFixed(4))):''});
+  const vals=inputs.map(el=>el.value!==''&&el.validity.valid?Number(el.value):NaN);
+  const extra=vals.reduce((p,v,i)=>p*v/(i>=2?100:1),1);
+  $('meetingSimOutput').textContent='追加見込み '+display(extra,'件')+' ／ 月末着地 '+display((monthLogs.length?contracts:0)+extra,'件');
+ }
+ function render(){
+  const permitted=access();$('meetingTab').hidden=!permitted;
+  if(!permitted){if(shown||records.size||requests.size||activeTab==='meeting')clean();return}
+  if(activeTab!=='meeting'){detach();return}
+  const list=owners();
+  const allowed=new Set(list.map(([id])=>id));
+  for(const map of [records,drafts,errors,changed])for(const key of map.keys())if(!allowed.has(key.slice(0,key.lastIndexOf('__'))))map.delete(key);selectOptions('meetingOwner',list,list.some(([id])=>id===state.meId)?state.meId:list[0]?.[0]);
+  const c=ctx();if(!c.owner)return;
+  const rows=selectedLogs(c.owner),now=weekRows(rows,c.week),before=weekRows(rows,c.prev),after=weekRows(rows,c.next),pkey=c.owner+'__'+c.prev;
+  $('meetingRange').textContent=c.week.slice(0,4)+'年 '+period(c.week)+'（月〜日） ／ 日報 '+now.length+'件';
+  $('meetingNextRange').textContent='実行する週 '+period(c.next)+'。会議で決めた内容を最大3つ記録し、翌週の日報と照合します。';
+  $('meetingTiles').innerHTML=['contracts','hours','presentationRate','contractsPerHour'].map(k=>tile(byKey[k][1],display(value(now,byKey[k]),byKey[k][2]),'','前週 '+display(value(before,byKey[k]),byKey[k][2]))).join('');
+  watch(c);
+  previousArea(pkey,now);
+  const previous=records.get(pkey);
+  $('meetingKpis').innerHTML='<thead><tr><th>指標</th><th>前週</th><th>今週</th><th>前週プランの目標</th></tr></thead><tbody>'+specs.map(s=>'<tr><th>'+s[1]+'</th><td>'+display(value(before,s),s[2])+'</td><td><b>'+display(value(now,s),s[2])+'</b></td><td>'+(previous?.plans.filter(p=>p.metric===s[0]&&p.target!=null).map(p=>display(p.target,s[2])).join(' ／ ')||'—')+'</td></tr>').join('')+'</tbody>';
+  renderMonth(c.owner,c.week,rows);
+  const stored=records.get(c.key),write=editable(c.owner);
+  const sig=c.key+'|'+(stored?'ready':'waiting')+'|'+write;
+  if(shown!==sig||forceEditor){shown=sig;forceEditor=false;if(stored)editor(drafts.get(c.key)||stored,write);else $('meetingEditor').replaceChildren()}
+  const draft=drafts.get(c.key)||stored;
+  if(draft)draft.plans.forEach((p,i)=>{const node=$('meetingEditor').querySelector('[data-result="'+i+'"]');if(node)node.textContent=measure(p,after)});
+  $('meetingSave').hidden=!write;$('meetingSave').disabled=saving||!stored||!changed.has(c.key)||!!errors.get(c.key);
+  $('meetingRetry').hidden=!errors.has(c.key)&&!errors.has(pkey);
+  status(errors.get(c.key)||(saving?'保存中…':!stored?'読み込み中…':!write?'閲覧のみ':changed.has(c.key)?'未保存の変更があります':stored.version?'保存済み':'未登録'));
+ }
+ async function save(e){
+  e.preventDefault();const c=ctx(),draft=drafts.get(c.key),token=session;
+  if(!editable(c.owner)||saving||!draft||!records.has(c.key))return;
+  for(const p of draft.plans){if(p.target!=null&&!p.metric){message('目標値に対応する指標を選んでください。',true);return}}
+  const base=draft.version,data={...structuredClone(draft),version:base+1};
+  saving=true;$('meetingSave').disabled=true;status('保存中…');
+  try{
+   if(CLOUD){const ref=docFor(c.owner,c.week);await firebase.runTransaction(db,async tx=>{const snap=await tx.get(ref);if((snap.exists()?snap.data().version:0)!==base)throw Error('conflict');tx.set(ref,data)})}
+   else {state.meetings??={};state.meetings[c.key]=data;memo()}
+   if(token!==session)return;records.set(c.key,data);if(drafts.get(c.key)===draft){changed.delete(c.key);drafts.delete(c.key)}else if(drafts.has(c.key)){drafts.get(c.key).version=data.version}message('週次会議の内容を保存しました');
+  }catch(e){if(token!==session)return;if(e.message==='conflict')errors.set(c.key,'別の画面で更新されています。入力を控えてから最新の記録を読み込んでください。');else message('保存できませんでした。接続と編集権限を確認してください。',true)}
+  finally{if(token===session){saving=false;render()}}
+ }
+ function init(){
+  $('meetingDate').value=monday(today);
+  $('meetingOwner').addEventListener('change',render);
+  $('meetingDate').addEventListener('change',()=>{if($('meetingDate').value)$('meetingDate').value=monday($('meetingDate').value);render()});
+  function move(n){$('meetingDate').value=addDays(ctx().week,n);render()}
+  $('meetingPrev').onclick=()=>move(-7);$('meetingNext').onclick=()=>move(7);
+  $('meetingPrevious').onclick=e=>{if(e.target.closest('[data-meet-before]')){move(-7);$('meetingForm').scrollIntoView({block:'start'})}};
+  $('meetingEditor').addEventListener('input',e=>{
+   const el=e.target,c=ctx();if(!editable(c.owner)||!records.has(c.key))return;
+   const d=structuredClone(drafts.get(c.key)||records.get(c.key));
+   if(el.dataset.record)d[el.dataset.record]=el.value;else if(el.dataset.field){const p=d.plans[Number(el.dataset.plan)],k=el.dataset.field;p[k]=k==='target'?(el.value===''?null:Number(el.value)):el.value;
+    if(k==='problem')$('meetingEditor').querySelector('[data-title="'+el.dataset.plan+'"]').textContent=el.value.slice(0,35);
+   }else return;
+   drafts.set(c.key,d);changed.add(c.key);$('meetingSave').disabled=saving||errors.has(c.key);status('未保存の変更があります');
+   if(el.dataset.field==='metric'||el.dataset.field==='target')render();
+  });
+  $('meetingForm').onsubmit=save;
+  $('meetingRetry').onclick=()=>{const c=ctx();if(errors.has(c.key)&&changed.has(c.key)&&!confirm('入力中の変更を破棄して最新の記録を読み込みますか？'))return;for(const key of [c.key,c.owner+'__'+c.prev])if(errors.has(key)){records.delete(key);errors.delete(key);drafts.delete(key);changed.delete(key)}subscribed='';forceEditor=true;render()};
+  $('meetingSim').onsubmit=e=>e.preventDefault();
+  $('meetingSimFields').oninput=e=>{simDirty.add(e.target.dataset.sim);const c=ctx();renderMonth(c.owner,c.week,selectedLogs(c.owner))};
+  $('meetingSimReset').onclick=()=>{simDirty.clear();render()};
+  window.addEventListener('beforeunload',e=>{if(changed.size){e.preventDefault();e.returnValue=''}});
+ }
+ return {render,init,clean,access,detach};
+})();
+
 function renderInput(){
  const ym=monthInput('historyMonth');
  const list=state.logs.filter(x=>x.ownerId===state.meId&&x.date?.startsWith(ym)).sort((a,b)=>b.date.localeCompare(a.date));
@@ -551,8 +750,8 @@ function renderMembers(){const admin=isAdmin();$('manualMemberPanel').hidden=!ad
  $('memberList').innerHTML=state.members.map(m=>`<div class="member"><input type="text" aria-label="名前" data-name-id="${safe(m.id)}" value="${safe(m.name)}" ${admin?'':'disabled'}><span class="minor">${m.role==='admin'?'管理者':admin&&m.email?safe(m.email):'メンバー'} ${m.active===false?'・無効':''}</span><span class="actions">${admin?`<button class="btn ghost sm" data-rename="${safe(m.id)}">保存</button>${CLOUD&&m.email?`<button class="btn ghost sm" data-reset-member="${safe(m.id)}">再設定メール</button>`:''}<button class="btn ${m.active===false?'ghost':'warn'} sm" data-toggle-member="${safe(m.id)}" ${m.id===state.meId?'disabled title="自分自身は無効化できません"':''}>${m.active===false?'復帰':'外す'}</button>`:''}</span>${admin?`<div class="profile-fields"><label class="field">チーム<input data-team maxlength="35" value="${safe(m.team||'')}" placeholder="例：大阪A"></label><label class="field">役職<input data-job maxlength="25" value="${safe(m.job||'')}" placeholder="例：リーダー"></label></div>`:`<span class="minor">${safe([m.team,m.job].filter(Boolean).join(' ／ '))}</span>`}</div>`).join('');
 }
 function renderUser(){const member=myMember();$('who').hidden=CLOUD;$('cloudWho').hidden=!CLOUD;$('cloudWho').textContent=member?.name||'未登録';if(!CLOUD){const list=liveMembers();$('who').innerHTML=list.map(m=>`<option value="${safe(m.id)}">${safe(m.name)}</option>`).join('');$('who').value=state.meId;}$('localWarn').hidden=CLOUD;document.querySelectorAll('.localOnly').forEach(x=>x.hidden=CLOUD);$('logout').hidden=!CLOUD;}
-function renderAll(){if(!CLOUD&&!myMember()&&liveMembers().length){state.meId=liveMembers()[0].id;memo();}renderUser();renderMy();renderInput();renderTeam();renderShifts();renderGoals();renderMembers();renderAnalysis();}
-function tab(which){if(which==='analysis'&&!canAnalyze())which='my';activeTab=which;if(which==='analysis')renderAnalysis();document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===which)));document.querySelectorAll('[data-sec]').forEach(s=>s.hidden=s.dataset.sec!==which);if(!CLOUD){try{localStorage.setItem('yv-log-tab',which)}catch(err){}}}
+function renderAll(){if(!CLOUD&&!myMember()&&liveMembers().length){state.meId=liveMembers()[0].id;memo();}renderUser();renderMy();renderInput();renderTeam();renderShifts();renderGoals();renderMembers();renderAnalysis();meetings.render();}
+function tab(which){if((which==='analysis'&&!canAnalyze())||(which==='meeting'&&!meetings.access()))which='my';activeTab=which;if(which==='meeting')meetings.render();else meetings.detach();if(which==='analysis')renderAnalysis();document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===which)));document.querySelectorAll('[data-sec]').forEach(s=>s.hidden=s.dataset.sec!==which);if(!CLOUD){try{localStorage.setItem('yv-log-tab',which)}catch(err){}}}
 function setMode(t,cl=''){const e=$('mode');e.textContent=t;e.className='pill'+(cl?' '+cl:'');}
 async function waitBusy(fn){if(busy)return;busy=true;try{await fn();renderAll()}catch(e){console.error(e);message(e?.message||'操作に失敗しました',true)}finally{busy=false}}
 async function putLog(log){
@@ -625,6 +824,7 @@ async function exportFile(kind){
  if(kind==='targets'){rows=state.targets.map(x=>({...x,name:n(x.ownerId)})).sort((a,b)=>a.month.localeCompare(b.month));fields=[['対象月','month'],['担当者','name'],...mDef.map(m=>[m.label,m.key])]}
  dl(`YouthVision_${kind}_${today}.csv`,csv(rows,fields),'text/csv;charset=utf-8');message('CSVを保存しました');}
 function listeners(){
+ meetings.init();
  initShiftListeners();
  for(const id of ['analysisMonth','analysisMember'])$(id).addEventListener('change',renderAnalysis);
  document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>tab(b.dataset.tab)));
@@ -720,7 +920,7 @@ function listeners(){
  });
  $('exportLogs').addEventListener('click',()=>exportFile('logs'));$('exportDeals').addEventListener('click',()=>exportFile('deals'));$('exportGoals').addEventListener('click',()=>exportFile('targets'));
  $('exportJSON').addEventListener('click',()=>dl(`YouthVision_backup_${today}.json`,JSON.stringify(state,null,2),'application/json;charset=utf-8'));
- $('importJSON').addEventListener('change',async e=>{const f=e.target.files?.[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!Array.isArray(d.members)||!Array.isArray(d.logs)||!Array.isArray(d.deals)||!Array.isArray(d.targets))throw Error('ファイル形式が正しくありません');if(!confirm('今あるこの端末の試用データを置き換えて復元しますか？'))return;state={members:d.members,logs:d.logs,deals:d.deals,targets:d.targets,meId:d.meId||d.members[0]?.id};memo();renderAll();message('バックアップを復元しました')}catch(err){message(err.message||'復元できませんでした',true)}finally{e.target.value=''}});
+ $('importJSON').addEventListener('change',async e=>{const f=e.target.files?.[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!Array.isArray(d.members)||!Array.isArray(d.logs)||!Array.isArray(d.deals)||!Array.isArray(d.targets))throw Error('ファイル形式が正しくありません');if(!confirm('今あるこの端末の試用データを置き換えて復元しますか？'))return;state={members:d.members,logs:d.logs,deals:d.deals,targets:d.targets,meetings:d.meetings||{},meId:d.meId||d.members[0]?.id};memo();renderAll();message('バックアップを復元しました')}catch(err){message(err.message||'復元できませんでした',true)}finally{e.target.value=''}});
  $('logout').addEventListener('click',async()=>{if(auth)await firebase.signOut(auth)});$('switchUser').addEventListener('click',async()=>{if(auth)await firebase.signOut(auth);$('loginEmail').value='';$('loginPassword').value=''});
  $('loginForm').addEventListener('submit',async e=>{e.preventDefault();$('loginError').textContent='';$('loginButton').disabled=true;try{await firebase.signInWithEmailAndPassword(auth,$('loginEmail').value.trim(),$('loginPassword').value)}catch(err){$('loginError').textContent='ログインに失敗しました。メールアドレスとパスワードをご確認ください。'}finally{$('loginButton').disabled=false}});
  $('ownerSignup').hidden=!OWNER_SETUP||!!INVITE_CODE;
@@ -766,6 +966,7 @@ async function initFirebase(){
  let authCheck=0;
  const checkSignedIn=async user=>{
   const check=++authCheck;
+  meetings.clean();
   resetAnalysis();
   unsub.forEach(f=>f());unsub=[];
   if(!user){state={members:[],logs:[],deals:[],targets:[],meId:''};dirty={};planDirty={};invitationRecords=[];fillLog(today,false);renderAll();$('loginPassword').value='';$('loginGate').hidden=false;$('loginError').textContent='';$('retryActivation').hidden=true;setMode('ログイン待ち');return}
@@ -795,7 +996,7 @@ async function initFirebase(){
    // Firestore authorizes this server read even when the marker document is absent.
    fs.getDocFromServer(fs.doc(db,'representativeAccess','analysis')).then(()=>{
     if(check!==authCheck||auth.currentUser?.uid!==user.uid)return;
-    analysisUid=user.uid;renderAnalysis();
+    analysisUid=user.uid;renderAnalysis();meetings.render();
    }).catch(err=>{if(err.code!=='permission-denied'&&check===authCheck)message('個人分析の権限を確認できませんでした。再ログインしてください。',true)});
    let receivedLogs=false;
    logEdited=false;
