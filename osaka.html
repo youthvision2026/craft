@@ -42,7 +42,19 @@ input[type=time]{width:100%;min-width:0;min-height:42px;padding:8px;border:1px s
 .shift-person{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 7px;background:var(--accent-soft);color:#163d83;border:0;border-radius:7px;padding:4px 7px;font-size:12px;text-align:left}
 button.shift-person{min-height:33px}
 @media(max-width:420px){.shift-day{grid-template-columns:67px minmax(0,1fr) auto}.shift-date,.shift-add{font-size:12px}.shift-add{padding:5px 8px}}
-#meetingSection .range-controls{align-items:end}#meetingSection .range-controls .field{min-width:155px}#meetingSection .note{font-size:13px}#meetingSection .tiles{margin-top:10px}.meet-card{margin:12px 0;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}.meet-card>summary{display:flex;align-items:center;gap:9px;padding:12px;background:#f4f7ff;color:var(--accent);font-weight:750;cursor:pointer}.meet-card>summary::after{content:'＋';margin-left:auto}.meet-card[open]>summary::after{content:'－'}.meet-fields{padding:13px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.meet-fields .field{font-size:14px;color:var(--ink)}.meet-fields textarea{min-height:64px;display:block;font-weight:400}.meet-fields input,.meet-fields select,.meet-fields textarea{font-size:16px}.meet-kpi,.meet-review{grid-column:1/-1}.meet-num{display:grid;grid-template-columns:minmax(110px,1fr) minmax(85px,.75fr) minmax(100px,1fr);gap:8px;align-items:end}.meet-num label{font-size:12px;color:var(--muted)}.meet-actual{display:block;background:var(--accent-soft);color:var(--accent);border-radius:7px;padding:8px;font-size:13px;min-height:38px}.meeting-save{margin-top:12px}#meetingPrevious article{border-left:3px solid var(--accent);padding:5px 10px;margin:10px 0}#meetingPrevious p{margin:3px 0;white-space:pre-wrap;overflow-wrap:anywhere}#meetingSim{margin:16px 0 3px}.meet-ksf{margin:13px 0}.meet-ksf textarea{margin-top:4px}.meet-facts{font-variant-numeric:tabular-nums}#meetingKpis{min-width:410px}#meetingSimOutput{font-weight:700;color:var(--accent)}@media(max-width:620px){.meet-fields{grid-template-columns:1fr;padding:11px}.meet-num{grid-template-columns:1.15fr 1fr}.meet-actual{grid-column:1/-1}#meetingSection .range-controls .field{min-width:140px;flex:1}#meetingSection input,#meetingSection select{font-size:16px}#meetingSection .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#meetingSection .range-controls{align-items:end}#meetingSection .range-controls .field{min-width:155px}
+#meetingSection .note{font-size:13px}#meetingSection .tiles{margin-top:10px}
+.meet-card{margin:12px 0;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.meet-card>summary{display:flex;align-items:center;gap:9px;padding:12px;background:#f4f7ff;color:var(--accent);font-weight:750;cursor:pointer}
+.meet-card>summary::after{content:'＋';margin-left:auto}.meet-card[open]>summary::after{content:'－'}
+.meet-fields,.ksf-pairs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.meet-fields{padding:13px}
+.meet-fields .field,.ksf-pair .field{font-size:14px;color:var(--ink)}.meet-fields textarea,.ksf-pair textarea{min-height:64px;display:block;font-size:16px;font-weight:400}
+.ksf-pairs{border:0;margin:14px 0 0;padding:0;min-width:0}.ksf-pair{padding:14px;background:#f6f9ff;border:1px solid var(--line);border-top:3px solid #527bc7;border-radius:9px;min-width:0}
+.ksf-pair h3{font-size:14px;color:var(--accent);margin-bottom:8px}.ksf-pair .field{margin-top:10px}.ksf-source{margin-top:7px}.ksf-source summary{font-size:13px;color:var(--accent);cursor:pointer}
+.ksf-options{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}.ksf-options button{white-space:normal;text-align:left}
+.meeting-save{margin-top:12px}#meetingSim{margin:16px 0 3px}#meetingKpis{min-width:300px}#meetingSimOutput{font-weight:700;color:var(--accent)}
+@media(max-width:620px){.meet-fields,.ksf-pairs{grid-template-columns:1fr}.meet-fields{padding:11px}
+#meetingSection .range-controls .field{min-width:140px;flex:1}#meetingSection input,#meetingSection select{font-size:16px}#meetingSection .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -119,10 +131,16 @@ window.YV_FIREBASE_CONFIG = {"apiKey":"AIzaSyCmqf25mbg2VhaToOqga7S1IizQb4MjuRg",
       <p class="note" id="meetingRange"></p>
     </div>
     <div class="panel"><h3>今週の営業実績</h3><div class="tiles" id="meetingTiles"></div></div>
-    <div class="panel"><h3>前週に決めたプランの結果</h3><div id="meetingPrevious"></div></div>
-    <div class="panel"><h2>翌週のプラン</h2><p class="note" id="meetingNextRange"></p>
-      <form id="meetingForm"><div id="meetingEditor"></div><div class="row meeting-save"><button class="btn" id="meetingSave" type="submit" disabled>会議内容を保存</button>
-      <span class="note" id="meetingStatus" role="status"></span><button type="button" class="btn ghost sm" id="meetingRetry" hidden>最新の記録を読み込む</button></div></form></div>
+    <form id="meetingForm">
+      <section class="panel" aria-labelledby="meetingKsfTitle"><h2 id="meetingKsfTitle">今週のKSF（成功要因）</h2>
+        <p class="note">どんな結果が出たか、どんな行動がその結果につながったかをセットで記録します。</p>
+        <div id="meetingKsfEditor"></div>
+      </section>
+      <section class="panel" aria-labelledby="meetingPlanTitle"><h2 id="meetingPlanTitle">翌週のプラン</h2><p class="note" id="meetingNextRange"></p>
+        <div id="meetingEditor"></div></section>
+      <div class="row panel meeting-save"><button class="btn" id="meetingSave" type="submit" disabled>会議内容を保存</button>
+        <span class="note" id="meetingStatus" role="status"></span><button type="button" class="btn ghost sm" id="meetingRetry" hidden>最新の記録を読み込む</button></div>
+    </form>
     <details class="panel"><summary>週別KPIと歩留まり</summary><div class="scroll"><table id="meetingKpis" class="tbl"></table></div><p class="note">率は分子と分母の両方が記録された日報を合算。日報や分母がない場合は「—」を表示します。</p></details>
     <details class="panel"><summary>月間目標と着地シミュレーション</summary><p class="note" id="meetingMonthLabel"></p><div class="tiles" id="meetingMonthTiles"></div>
       <form id="meetingSim"><h3>条件を変えて試算</h3><div class="fields" id="meetingSimFields"></div><div class="row meeting-save"><button class="btn ghost sm" type="button" id="meetingSimReset">日報・シフトの値に戻す</button><output id="meetingSimOutput"></output></div></form></details>
@@ -371,9 +389,32 @@ const meetings=(()=>{
  const scopeBranch=BRANCH;
  const labels=[['problem','問題点','実績のどこに差が出たか'],['cause','要因','なぜその差が出たか'],['challenge','課題点','次に改善すること'],['action','施策','誰が、いつ、何をするか'],['kpi','KPI','数値目標・達成条件'],['reflection','振り返り','翌週の結果と、次に活かすこと']];
  const blankPlan=()=>({problem:'',cause:'',challenge:'',action:'',kpi:'',reflection:'',metric:'',target:null});
- const blank=()=>({version:0,plans:Array.from({length:3},blankPlan),success:'',factor:''});
- const normalize=record=>({...blank(),...record,plans:[0,1,2].map(i=>({...blankPlan(),...record?.plans?.[i]}))});
- const hasPlan=p=>labels.some(([k])=>p[k]?.trim())||p.metric||p.target!=null;
+ const ksfPairs=[['success','factor'],['success2','factor2']];
+ // Existing meeting notes store results and factors as text. Numbered paragraphs
+ // keep both KSFs readable in earlier versions and retain multiline entries.
+ const ksfFirst='【KSF 1】\n',ksfSecond='\n【KSF 2】\n';
+ function readParagraphs(text=''){
+  if(!text.startsWith(ksfFirst))return [text,''];
+  const parts=text.slice(ksfFirst.length).split(ksfSecond);
+  if(parts.length!==2||!parts.every(part=>part.split('\n').every(line=>line.startsWith('　'))))return [text,''];
+  return parts.map(part=>part.split('\n').map(line=>line.slice(1)).join('\n'));
+ }
+ function writeParagraphs(first,second){
+  if(!second&&readParagraphs(first)[0]===first)return first;
+  const indent=text=>text.split('\n').map(line=>'　'+line).join('\n');
+  return ksfFirst+indent(first)+ksfSecond+indent(second);
+ }
+ function normalize(record){
+  const [success,success2]=readParagraphs(record?.success);
+  const [factor,factor2]=readParagraphs(record?.factor);
+  // The deployed format has three plan slots. Only the first two are editable.
+  const plans=Array.from({length:3},(_,i)=>({...blankPlan(),...record?.plans?.[i]}));
+  return {version:record?.version??0,success,success2,factor,factor2,plans};
+ }
+ function storedMeeting(data){
+  return {version:data.version,plans:data.plans,success:writeParagraphs(data.success,data.success2),
+   factor:writeParagraphs(data.factor,data.factor2)};
+ }
  const drafts=new Map(), records=new Map(), errors=new Map(), requests=new Map();
  let subscribed='';
  let session=0, shown='', forceEditor=false, simSignature='', saving=false;
@@ -421,11 +462,11 @@ const meetings=(()=>{
  function watch(c){
   if(subscribed===c.key)return;
   detach();subscribed=c.key;
-  subscribe(c.owner,c.week);subscribe(c.owner,c.prev);
+  subscribe(c.owner,c.week);
  }
  function clean(){
   session++;detach();drafts.clear();records.clear();errors.clear();changed.clear();simDirty.clear();shown='';simSignature='';saving=false;
-  for(const id of ['meetingEditor','meetingPrevious','meetingTiles','meetingKpis','meetingOwner','meetingMonthTiles','meetingSimFields','meetingSimOutput','meetingStatus'])$(id).replaceChildren();
+  for(const id of ['meetingEditor','meetingKsfEditor','meetingTiles','meetingKpis','meetingOwner','meetingMonthTiles','meetingSimFields','meetingSimOutput','meetingStatus'])$(id).replaceChildren();
   delete $('meetingOwner').dataset.options;$('meetingTab').hidden=true;
   if(activeTab==='meeting')tab('my');
  }
@@ -435,24 +476,50 @@ const meetings=(()=>{
   const recorded=rows.filter(l=>l[s[0]]!=null);return recorded.length?sumMetrics(recorded)[s[0]]:NaN;
  }
  const display=(v,u)=>Number.isFinite(v)?fmt(v)+(u==='%'?'%':' '+u):'—';
- function measure(p,rows){
-  const s=byKey[p.metric];if(!s)return '対象指標を選ぶと日報実績を表示';
-  const v=value(rows,s),goal=p.target,delta=v-goal;
-  return '実績 '+display(v,s[2])+(goal==null?'':' ／ 目標 '+display(goal,s[2])+(Number.isFinite(v)?'（差 '+(delta>0?'+':'')+fmt(delta)+(s[2]==='%'?' pt':' '+s[2])+'）':''));
+ function scheduledHours(owner,week){
+  const members=owner===scopeBranch?state.members.map(m=>m.id):[owner];
+  let total=0,found=false;
+  for(let day=0;day<7;day++){
+   const date=addDays(week,day),month=date.slice(0,7);
+   for(const id of members){
+    const shift=shiftEntry(goalFor(id,month),date);
+    if(shift){total+=shift.hours;found=true}
+   }
+  }
+  return found?total:NaN;
  }
- function previousArea(key,rows){
-  const rec=records.get(key),area=$('meetingPrevious');
-  if(!rec){area.textContent=errors.get(key)||'読み込み中…';return}
-  const list=rec.plans.filter(hasPlan);
-  area.innerHTML=(list.map(p=>'<article><b>'+safe(p.problem||p.kpi||'改善プラン')+'</b><p>'+safe(p.action)+'</p><p class="meet-facts">'+safe([p.kpi,p.metric?measure(p,rows):''].filter(Boolean).join(' ／ '))+'</p>'+(p.reflection?'<p>振り返り　'+safe(p.reflection)+'</p>':'')+'</article>').join('')||'<p class="note">前週の改善プランは未登録です。</p>')+(list.length?'<button type="button" class="btn ghost sm" data-meet-before>前週の振り返りを開く</button>':'');
+ function suggestions(c,before,now){
+  const options=[];
+  function add(label,oldValue,newValue,unit){
+   if(Number.isFinite(oldValue)&&Number.isFinite(newValue))
+    options.push(label+' '+display(oldValue,unit)+' → '+display(newValue,unit));
+  }
+  for(const key of ['contractRate','contracts','presentationRate','hours']){
+   const spec=byKey[key];
+   add(spec[1],value(before,spec),value(now,spec),spec[2]);
+  }
+  add('稼働予定時間',scheduledHours(c.owner,c.prev),scheduledHours(c.owner,c.week),'時間');
+  return options;
  }
- function textarea(p,k,label,hint,i){
-  return '<label class="field '+(k==='reflection'?'meet-review':'')+'">'+label+'<textarea data-plan="'+i+'" data-field="'+k+'" maxlength="2000" placeholder="'+hint+'">'+safe(p[k])+'</textarea></label>';
+ function showSuggestions(options){
+  const signature=JSON.stringify(options);
+  for(const area of $('meetingKsfEditor').querySelectorAll('[data-ksf-options]')){
+   if(area.dataset.signature===signature)continue;
+   area.dataset.signature=signature;
+   area.innerHTML=options.length?options.map(text=>'<button type="button" class="btn ghost sm" data-append="'+safe(text)+'">'+safe(text)+'</button>').join(''):'<span class="note">前週と今週の両方に記録がある指標が表示されます。</span>';
+  }
  }
  function editor(record,write){
-  const options=specs.map(s=>'<option value="'+s[0]+'">'+s[1]+'（'+s[2]+'）</option>').join('');
-  $('meetingEditor').innerHTML='<fieldset style="border:0;margin:0;padding:0;min-width:0" '+(write?'':'disabled')+'>'+record.plans.map((p,i)=>'<details class="meet-card" '+(i===0?'open':'')+'><summary>プラン '+(i+1)+' <span class="note" data-title="'+i+'">'+safe(p.problem.slice(0,35))+'</span></summary><div class="meet-fields">'+labels.slice(0,4).map(([k,l,h])=>textarea(p,k,l,h,i)).join('')+'<div class="meet-kpi">'+textarea(p,'kpi','KPI','何を、どこまで達成するか',i)+'<div class="meet-num"><label>日報と照合する指標<select data-plan="'+i+'" data-field="metric"><option value="">指標を選択</option>'+options+'</select></label><label>翌週の目標値<input data-plan="'+i+'" data-field="target" type="number" step="any" min="0" max="1000000" inputmode="decimal" value="'+safe(p.target??'')+'"></label><output class="meet-actual" data-result="'+i+'"></output></div></div>'+textarea(p,'reflection','振り返り','施策を実行してどう変わったか',i)+'</div></details>').join('')+'<details class="meet-ksf"><summary>成果・成功要因（KSF）</summary><div class="meet-fields"><label class="field">成果<textarea maxlength="2000" data-record="success">'+safe(record.success)+'</textarea></label><label class="field">成功要因<textarea maxlength="2000" data-record="factor">'+safe(record.factor)+'</textarea></label></div></details></fieldset>';
-  record.plans.forEach((p,i)=>{$('meetingEditor').querySelector('[data-plan="'+i+'"][data-field="metric"]').value=p.metric});
+  const disabled=write?'':'disabled';
+  $('meetingKsfEditor').innerHTML='<fieldset class="ksf-pairs" '+disabled+'>'+ksfPairs.map(([result,cause],i)=>
+   '<section class="ksf-pair"><h3>KSF '+(i+1)+'</h3>'+
+   '<label class="field">結果<textarea data-record="'+result+'" maxlength="2000" placeholder="'+(i?'例：稼働予定時間が28時間から31時間に増えた':'例：受注率が12％から22％に上がった')+'">'+safe(record[result])+'</textarea></label>'+
+   '<details class="ksf-source"><summary>日報・シフトの数値を結果に追記</summary><div class="ksf-options" data-ksf-options="'+result+'"></div></details>'+
+   '<label class="field">要因<textarea data-record="'+cause+'" maxlength="2000" placeholder="'+(i?'例：会議で翌週の空き時間を確認し、3時間分のシフトを追加した':'例：失注理由を振り返り、よくある断りへの返しをロープレした')+'">'+safe(record[cause])+'</textarea></label></section>').join('')+'</fieldset>';
+  $('meetingEditor').innerHTML='<fieldset style="border:0;margin:0;padding:0;min-width:0" '+disabled+'>'+record.plans.slice(0,2).map((p,i)=>
+   '<details class="meet-card" '+(i===0?'open':'')+'><summary>プラン '+(i+1)+' <span class="note" data-title="'+i+'">'+safe(p.problem.slice(0,35))+'</span></summary><div class="meet-fields">'+
+   labels.map(([key,label,hint])=>'<label class="field">'+label+'<textarea data-plan="'+i+'" data-field="'+key+'" maxlength="2000" placeholder="'+hint+'">'+safe(p[key])+'</textarea></label>').join('')+
+   '</div></details>').join('')+'</fieldset>';
  }
  function selectedLogs(owner){return state.logs.filter(l=>owner===scopeBranch||l.ownerId===owner)}
  function renderMonth(owner,week,logs){
@@ -483,33 +550,40 @@ const meetings=(()=>{
   const allowed=new Set(list.map(([id])=>id));
   for(const map of [records,drafts,errors,changed])for(const key of map.keys())if(!allowed.has(key.slice(0,key.lastIndexOf('__'))))map.delete(key);selectOptions('meetingOwner',list,list.some(([id])=>id===state.meId)?state.meId:list[0]?.[0]);
   const c=ctx();if(!c.owner)return;
-  const rows=selectedLogs(c.owner),now=weekRows(rows,c.week),before=weekRows(rows,c.prev),after=weekRows(rows,c.next),pkey=c.owner+'__'+c.prev;
+  const rows=selectedLogs(c.owner),now=weekRows(rows,c.week),before=weekRows(rows,c.prev);
   $('meetingRange').textContent=c.week.slice(0,4)+'年 '+period(c.week)+'（月〜日） ／ 日報 '+now.length+'件';
-  $('meetingNextRange').textContent='実行する週 '+period(c.next)+'。会議で決めた内容を最大3つ記録し、翌週の日報と照合します。';
+  $('meetingNextRange').textContent='実行する週 '+period(c.next)+'（月〜日）';
   $('meetingTiles').innerHTML=['contracts','hours','presentationRate','contractsPerHour'].map(k=>tile(byKey[k][1],display(value(now,byKey[k]),byKey[k][2]),'','前週 '+display(value(before,byKey[k]),byKey[k][2]))).join('');
   watch(c);
-  previousArea(pkey,now);
-  const previous=records.get(pkey);
-  $('meetingKpis').innerHTML='<thead><tr><th>指標</th><th>前週</th><th>今週</th><th>前週プランの目標</th></tr></thead><tbody>'+specs.map(s=>'<tr><th>'+s[1]+'</th><td>'+display(value(before,s),s[2])+'</td><td><b>'+display(value(now,s),s[2])+'</b></td><td>'+(previous?.plans.filter(p=>p.metric===s[0]&&p.target!=null).map(p=>display(p.target,s[2])).join(' ／ ')||'—')+'</td></tr>').join('')+'</tbody>';
+  $('meetingKpis').innerHTML='<thead><tr><th>指標</th><th>前週</th><th>今週</th></tr></thead><tbody>'+specs.map(s=>'<tr><th>'+s[1]+'</th><td>'+display(value(before,s),s[2])+'</td><td><b>'+display(value(now,s),s[2])+'</b></td></tr>').join('')+'</tbody>';
   renderMonth(c.owner,c.week,rows);
   const stored=records.get(c.key),write=editable(c.owner);
   const sig=c.key+'|'+(stored?'ready':'waiting')+'|'+write;
-  if(shown!==sig||forceEditor){shown=sig;forceEditor=false;if(stored)editor(drafts.get(c.key)||stored,write);else $('meetingEditor').replaceChildren()}
-  const draft=drafts.get(c.key)||stored;
-  if(draft)draft.plans.forEach((p,i)=>{const node=$('meetingEditor').querySelector('[data-result="'+i+'"]');if(node)node.textContent=measure(p,after)});
+  if(shown!==sig||forceEditor){
+   shown=sig;forceEditor=false;
+   if(stored)editor(drafts.get(c.key)||stored,write);
+   else {$('meetingEditor').replaceChildren();$('meetingKsfEditor').replaceChildren()}
+  }
+  if(stored)showSuggestions(suggestions(c,before,now));
   $('meetingSave').hidden=!write;$('meetingSave').disabled=saving||!stored||!changed.has(c.key)||!!errors.get(c.key);
-  $('meetingRetry').hidden=!errors.has(c.key)&&!errors.has(pkey);
+  $('meetingRetry').hidden=!errors.has(c.key);
   status(errors.get(c.key)||(saving?'保存中…':!stored?'読み込み中…':!write?'閲覧のみ':changed.has(c.key)?'未保存の変更があります':stored.version?'保存済み':'未登録'));
  }
  async function save(e){
   e.preventDefault();const c=ctx(),draft=drafts.get(c.key),token=session;
   if(!editable(c.owner)||saving||!draft||!records.has(c.key))return;
-  for(const p of draft.plans){if(p.target!=null&&!p.metric){message('目標値に対応する指標を選んでください。',true);return}}
   const base=draft.version,data={...structuredClone(draft),version:base+1};
+  const stored=storedMeeting(data);
+  for(const [key,label] of [['success','結果'],['factor','要因']]){
+   if(stored[key].length>2000){
+    const excess=stored[key].length-2000;
+    return message('KSFの「'+label+'」が保存上限を超えています。2枠合わせてあと'+excess+'文字分短くしてください。',true);
+   }
+  }
   saving=true;$('meetingSave').disabled=true;status('保存中…');
   try{
-   if(CLOUD){const ref=docFor(c.owner,c.week);await firebase.runTransaction(db,async tx=>{const snap=await tx.get(ref);if((snap.exists()?snap.data().version:0)!==base)throw Error('conflict');tx.set(ref,data)})}
-   else {state.meetings??={};state.meetings[c.key]=data;memo()}
+   if(CLOUD){const ref=docFor(c.owner,c.week);await firebase.runTransaction(db,async tx=>{const snap=await tx.get(ref);if((snap.exists()?snap.data().version:0)!==base)throw Error('conflict');tx.set(ref,stored)})}
+   else {state.meetings??={};state.meetings[c.key]=stored;memo()}
    if(token!==session)return;records.set(c.key,data);if(drafts.get(c.key)===draft){changed.delete(c.key);drafts.delete(c.key)}else if(drafts.has(c.key)){drafts.get(c.key).version=data.version}message('週次会議の内容を保存しました');
   }catch(e){if(token!==session)return;if(e.message==='conflict')errors.set(c.key,'別の画面で更新されています。入力を控えてから最新の記録を読み込んでください。');else message('保存できませんでした。接続と編集権限を確認してください。',true)}
   finally{if(token===session){saving=false;render()}}
@@ -520,18 +594,26 @@ const meetings=(()=>{
   $('meetingDate').addEventListener('change',()=>{if($('meetingDate').value)$('meetingDate').value=monday($('meetingDate').value);render()});
   function move(n){$('meetingDate').value=addDays(ctx().week,n);render()}
   $('meetingPrev').onclick=()=>move(-7);$('meetingNext').onclick=()=>move(7);
-  $('meetingPrevious').onclick=e=>{if(e.target.closest('[data-meet-before]')){move(-7);$('meetingForm').scrollIntoView({block:'start'})}};
-  $('meetingEditor').addEventListener('input',e=>{
+  $('meetingKsfEditor').addEventListener('click',e=>{
+   const btn=e.target.closest('[data-append]');if(!btn)return;
+   const group=btn.closest('[data-ksf-options]'),box=$('meetingKsfEditor').querySelector('[data-record="'+group.dataset.ksfOptions+'"]');
+   const text=(box.value?box.value+'\n':'')+btn.dataset.append;
+   if(text.length>box.maxLength){message('結果は2000文字以内で入力してください。',true);return}
+   box.value=text;box.dispatchEvent(new Event('input',{bubbles:true}));
+   btn.closest('details').open=false;box.focus();
+  });
+  $('meetingForm').addEventListener('input',e=>{
    const el=e.target,c=ctx();if(!editable(c.owner)||!records.has(c.key))return;
    const d=structuredClone(drafts.get(c.key)||records.get(c.key));
-   if(el.dataset.record)d[el.dataset.record]=el.value;else if(el.dataset.field){const p=d.plans[Number(el.dataset.plan)],k=el.dataset.field;p[k]=k==='target'?(el.value===''?null:Number(el.value)):el.value;
-    if(k==='problem')$('meetingEditor').querySelector('[data-title="'+el.dataset.plan+'"]').textContent=el.value.slice(0,35);
+   if(el.dataset.record)d[el.dataset.record]=el.value;
+   else if(el.dataset.field){
+    d.plans[Number(el.dataset.plan)][el.dataset.field]=el.value;
+    if(el.dataset.field==='problem')$('meetingEditor').querySelector('[data-title="'+el.dataset.plan+'"]').textContent=el.value.slice(0,35);
    }else return;
    drafts.set(c.key,d);changed.add(c.key);$('meetingSave').disabled=saving||errors.has(c.key);status('未保存の変更があります');
-   if(el.dataset.field==='metric'||el.dataset.field==='target')render();
   });
   $('meetingForm').onsubmit=save;
-  $('meetingRetry').onclick=()=>{const c=ctx();if(errors.has(c.key)&&changed.has(c.key)&&!confirm('入力中の変更を破棄して最新の記録を読み込みますか？'))return;for(const key of [c.key,c.owner+'__'+c.prev])if(errors.has(key)){records.delete(key);errors.delete(key);drafts.delete(key);changed.delete(key)}subscribed='';forceEditor=true;render()};
+  $('meetingRetry').onclick=()=>{const c=ctx();if(errors.has(c.key)&&changed.has(c.key)&&!confirm('入力中の変更を破棄して最新の記録を読み込みますか？'))return;records.delete(c.key);errors.delete(c.key);drafts.delete(c.key);changed.delete(c.key);subscribed='';forceEditor=true;render()};
   $('meetingSim').onsubmit=e=>e.preventDefault();
   $('meetingSimFields').oninput=e=>{simDirty.add(e.target.dataset.sim);const c=ctx();renderMonth(c.owner,c.week,selectedLogs(c.owner))};
   $('meetingSimReset').onclick=()=>{simDirty.clear();render()};
